@@ -496065,5 +496065,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "3a5ad630-eb62-11f1-ab52-0000000a1ace",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Mexico City seethes over repeated viral videos highlighting what locals call \u2018gringo racism\u2019",
+            "ios": {
+                "alert": {
+                    "body": "Mexico City seethes over repeated viral videos highlighting what locals call \u2018gringo racism\u2019",
+                    "title": "Tourism Controversy"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/world/2026/11/28/mexico-city-seethes-over-repeated-viral-episodes-gringo-racism/",
+                        "datetime": "2026-11-28T19:30:54.041000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b0b2bee56e83a3000000002",
+                        "targetTopic": "editors_picks",
+                        "text": "As foreign and largely American tourists and transplants have deluged Mexico City in recent years, locals have increasingly voiced discomfort over skyrocketing rental prices, gentrification and what many have viewed as insensitive and disrespectful attitudes by some visitors."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
