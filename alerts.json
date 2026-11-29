@@ -496113,5 +496113,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "52520440-eb6f-11f1-9e82-000000a1ace5",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Iran used Elon Musk\u2019s Starlink to help wage attacks against U.S.",
+            "ios": {
+                "alert": {
+                    "body": "Iran used Elon Musk\u2019s Starlink to help wage attacks against U.S.",
+                    "title": "Exclusive"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/national-security/2026/11/28/iran-used-elon-musks-starlink-internet-satellite-system-attack-us/",
+                        "datetime": "2026-11-28T21:04:37.682000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b0b41e55654103000000002",
+                        "targetTopic": "breaking-news",
+                        "text": "In the early days of the Iran war, Musk was furious to learn of unauthorized uses of his satellite internet service both by Tehran and the Pentagon, according to two people familiar with the internal company discussions. The revelations shed new light on how Musk\u2019s global network of mobile satellite communication devices has become a critical tool of modern warfare."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
