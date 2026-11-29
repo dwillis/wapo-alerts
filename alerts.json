@@ -496209,5 +496209,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "4addd250-ec0c-11f1-9603-000000a1aceb",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "How a six-pack of beer landed an Alaska bush pilot before the Supreme Court",
+            "ios": {
+                "alert": {
+                    "body": "How a six-pack of beer landed an Alaska bush pilot before the Supreme Court",
+                    "title": "Fight to Reclaim a Plane"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/11/29/how-pilot-ken-jouppi-beer-dispute-landed-before-supreme-court/",
+                        "datetime": "2026-11-29T15:48:16.154000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b0c494056e83a3000000004",
+                        "targetTopic": "editors_picks",
+                        "text": "His plane was confiscated 14 years ago after authorities found beer before a flight to a dry community in Alaska. He\u2019s still fighting to get it back."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
