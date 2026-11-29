@@ -496257,5 +496257,150 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "79332371-ec1c-11f1-84d1-00000a1acec8",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "health",
+                                "health_and_science"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "How your feet change as you age \u2014 and what you can do about it",
+            "ios": {
+                "alert": {
+                    "body": "How your feet change as you age \u2014 and what you can do about it",
+                    "title": "Steps to Stay Healthy"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:health",
+                        "contentURL": "https://www.washingtonpost.com/wellness/2026/11/29/how-your-feet-change-you-age-what-you-can-do-about-it/",
+                        "datetime": "2026-11-29T17:44:05.782000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b0c64655654103000000005",
+                        "targetTopic": "health",
+                        "text": "Wearing the right shoes and a few other simple steps can help keep your feet healthy."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "c2068cb0-ec1a-11f1-8c11-000000a1aceb",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "My father looks on in the Oval Office. I hope someone looks back.",
+            "ios": {
+                "alert": {
+                    "body": "My father looks on in the Oval Office. I hope someone looks back.",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/11/29/ronald-reagan-was-my-father-his-oval-office-portrait-speaks-me/",
+                        "datetime": "2026-11-29T17:31:49.040000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b0c61855654103000000004",
+                        "targetTopic": "opinions",
+                        "text": "My father looks on in the Oval Office. I hope someone looks back."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "541bd871-ec17-11f1-aaf7-0000a1ace12f",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "advice"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Carolyn Hax: Young parent ready to cancel family tour, have Christmas at home",
+            "ios": {
+                "alert": {
+                    "body": "Carolyn Hax: Young parent ready to cancel family tour, have Christmas at home",
+                    "title": "Advice"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:advice",
+                        "contentURL": "https://www.washingtonpost.com/advice/2026/11/29/carolyn-hax-young-parent-ready-quit-tour-host-own-family-christmas/",
+                        "datetime": "2026-11-29T17:07:16.145000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b0c5bc45654103000000003",
+                        "targetTopic": "advice",
+                        "text": "They visit three sets of grandparents for the holidays and are ready to park the road show \u2014 but will this hurt grand-feelings?"
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
