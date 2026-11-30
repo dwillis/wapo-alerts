@@ -496690,5 +496690,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "92522a10-ecb5-11f1-810e-000000a1aced",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "the7_briefs"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Jensen Huang. Elon Musk. Spanish election. Senate leadership. Retirement match. Brain implant. Foie gras. Catch up now.",
+            "ios": {
+                "alert": {
+                    "body": "Jensen Huang. Elon Musk. Spanish election. Senate leadership. Retirement match. Brain implant. Foie gras. Catch up now.",
+                    "title": "The 7"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:the7_briefs",
+                        "contentURL": "https://www.washingtonpost.com/the-seven/2026/11/30/7-things-know-monday-november-30/?noredirect=1",
+                        "datetime": "2026-11-30T12:00:00.990000Z",
+                        "imageURL": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/X7K3GSVEEFBEHLHFS4KPSV6LCA.png&w=1440",
+                        "pushID": "6b0d654056e83a3000000007",
+                        "targetTopic": "the7_briefs",
+                        "text": "Catch up in minutes."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
