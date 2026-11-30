@@ -496642,5 +496642,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "9ce086f0-ec5d-11f1-91dc-00000a1aceb1",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "At 93, Willie Nelson proves it\u2019s never too late for a hot streak",
+            "ios": {
+                "alert": {
+                    "body": "At 93, Willie Nelson proves it\u2019s never too late for a hot streak",
+                    "title": "A Legend Reflects"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/entertainment/music/2026/11/29/willie-nelson-new-memoir-proves-its-never-too-late-hot-streak/",
+                        "datetime": "2026-11-30T01:30:23.019000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b0cd1af56e83a3000000006",
+                        "targetTopic": "editors_picks",
+                        "text": "The country music legend\u2019s memoir reflects on his marriage and how he\u2019s been on a twilight roll."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
