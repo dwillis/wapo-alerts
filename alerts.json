@@ -498946,5 +498946,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "d1947340-ef5d-11f1-8709-000000a1ace2",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Five takeaways from Nvidia CEO Jensen Huang\u2019s tense hearing with lawmakers",
+            "ios": {
+                "alert": {
+                    "body": "Five takeaways from Nvidia CEO Jensen Huang\u2019s tense hearing with lawmakers",
+                    "title": "Congressional Testimony"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/03/takeaways-nvidia-ceo-jensen-huangs-public-testimony-congress/",
+                        "datetime": "2026-12-03T21:09:24.873000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b11da84636abc300000000f",
+                        "targetTopic": "politics",
+                        "text": "\u201cI don\u2019t believe a single word you say,\u201d one Republican senator told Huang."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "2f886df0-ef48-11f1-a1e1-0000000a1ace",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Nvidia CEO Jensen Huang faces blistering questioning by senators from both parties: \u2018You sold out your country\u2019",
+            "ios": {
+                "alert": {
+                    "body": "Nvidia CEO Jensen Huang faces blistering questioning by senators from both parties: \u2018You sold out your country\u2019",
+                    "title": "Breaking News"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/technology/2026/12/03/nvidias-huang-faces-blistering-senate-grilling-you-sold-out-your-country/",
+                        "datetime": "2026-12-03T18:34:33.581000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b11b63956e83a3000000014",
+                        "targetTopic": "breaking-news",
+                        "text": "Once a fixture in Washington, Huang endured bipartisan anger as senators questioned his company\u2019s oversight and his judgment over an affair with a woman accused of being a Chinese spy."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
