@@ -499762,5 +499762,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "f799a0d0-f04b-11f1-814d-00000a1ace07",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "us"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Man shot by ICE officer in San Antonio is hospitalized in critical condition",
+            "ios": {
+                "alert": {
+                    "body": "Man shot by ICE officer in San Antonio is hospitalized in critical condition",
+                    "title": "U.S. Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:us",
+                        "contentURL": "https://www.washingtonpost.com/immigration/2026/12/04/man-critical-condition-after-shooting-by-ice-officer-san-antonio/",
+                        "datetime": "2026-12-05T01:34:08.739000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b136a10565410300000001b",
+                        "targetTopic": "us",
+                        "text": "Two officers with the agency\u2019s Enforcement and Removal Operations unit pursued the man in a shopping center on the north side of the city, according to San Antonio police. The incident marks at least the third time since July that ICE officers have shot an immigrant during an enforcement operation in Texas and is the latest known shooting involving federal immigration officers."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
