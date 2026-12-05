@@ -499810,5 +499810,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "af78bfe0-f067-11f1-a5a9-000000a1acec",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Trump announces U.N. Ambassador Mike Waltz as next White House press secretary",
+            "ios": {
+                "alert": {
+                    "body": "Trump announces U.N. Ambassador Mike Waltz as next White House press secretary",
+                    "title": "Breaking News"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/04/trump-announces-mike-waltz-new-press-secretary/",
+                        "datetime": "2026-12-05T04:52:33.830000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b13989156e83a3000000017",
+                        "targetTopic": "breaking-news",
+                        "text": "Waltz, a former congressman from Florida and a retired Army Green Beret, was the president\u2019s national security adviser before the \u201cSignalgate\u201d scandal."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
