@@ -500483,5 +500483,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "d6bf5c90-f1a1-11f1-a511-00000a1ace83",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Sen. Jon Ossoff, running in 2028 or not, has some advice for Democrats",
+            "ios": {
+                "alert": {
+                    "body": "Sen. Jon Ossoff, running in 2028 or not, has some advice for Democrats",
+                    "title": "A Blueprint for Winning"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/06/jon-ossoff-dodging-2028-pressure-has-some-advice-democrats/",
+                        "datetime": "2026-12-06T18:21:21.638000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b15a7a156e83a300000001e",
+                        "targetTopic": "editors_picks",
+                        "text": "The senator was reelected by a big margin in Georgia and says the party can follow his blueprint for winning over rural voters."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
