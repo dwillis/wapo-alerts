@@ -500147,5 +500147,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "b3806960-f0ff-11f1-b71a-000000a1acec",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "These 16 Warren Buffett lessons prove that \u2018dumb\u2019 investing works, columnist Michelle Singletary writes",
+            "ios": {
+                "alert": {
+                    "body": "These 16 Warren Buffett lessons prove that \u2018dumb\u2019 investing works, columnist Michelle Singletary writes",
+                    "title": "Patience Pays"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/business/2026/12/05/what-warren-buffett-can-teach-you-about-investing/",
+                        "datetime": "2026-12-05T23:00:44.008000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b14979c56e83a300000001c",
+                        "targetTopic": "editors_picks",
+                        "text": "What 60 years of Berkshire Hathaway shareholder letters teach everyday investors."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "c10027f3-f0f6-11f1-86de-00000a1acec8",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "President Donald Trump\u2019s new press secretary is a diplomat, former Green Beret \u2014 and an unusual pick. Here\u2019s what to know.",
+            "ios": {
+                "alert": {
+                    "body": "President Donald Trump\u2019s new press secretary is a diplomat, former Green Beret \u2014 and an unusual pick. Here\u2019s what to know.",
+                    "title": "Politics Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/05/mike-waltz-trumps-new-press-secretary-is-former-lawmaker-green-beret/",
+                        "datetime": "2026-12-05T21:56:41.256000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b14889956e83a300000001b",
+                        "targetTopic": "politics",
+                        "text": "U.N. Ambassador Mike Waltz is a former congressman known in Washington for inadvertently sparking \u201cSignalgate.\u201d"
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
