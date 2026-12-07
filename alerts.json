@@ -500723,5 +500723,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "1c358b10-f1e2-11f1-9799-000000a1ace6",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "What one emergency response planner keeps in their pantry",
+            "ios": {
+                "alert": {
+                    "body": "What one emergency response planner keeps in their pantry",
+                    "title": "How to Build a Stockpile"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/health/2026/12/06/im-an-emergency-response-planner-heres-whats-my-pantry/",
+                        "datetime": "2026-12-07T02:01:26.033000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b161376565410300000001e",
+                        "targetTopic": "editors_picks",
+                        "text": "Knowing what kinds of food, water and cooking supplies to stockpile can help you prepare for a crisis before it starts."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
