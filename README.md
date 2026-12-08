@@ -18,9 +18,11 @@ The site in `site/` is a searchable archive of the alerts, published to GitHub P
 - `make_timelines.py` writes `site/timelines.json`: stories found by linking news alerts that are similar in meaning
   and sent within days of each other (the similarity needed rises with the gap), then taking connected groups.
 
-`build_site.sh` runs all of these after `get_alerts.py`. The update workflow shares a queue with the Get Alerts workflow
-so their commits to `main` never overlap; if `main` moves anyway, it rebuilds on top of it, merging in the alerts it
-fetched with `merge_alerts.py`.
+`build_site.sh` runs all of these after `get_alerts.py`. A single workflow, `update.yaml`, does the whole job every hour
+(and on pushes to `main` or by hand): it collects alerts, using cookies from the `COOKIES_JSON` secret if that is set,
+rebuilds the site, commits, and deploys to GitHub Pages. Runs queue rather than overlap; if `main` moves anyway, a run
+rebuilds on top of it, merging in the alerts it fetched with `merge_alerts.py`. The full archive is published at
+`alerts.json` on the site but committed only once, at the top of the repository.
 
 The site has five pages: search (`index.html`), the story map (`map.html`), story timelines (`timelines.html`),
 time-of-day heatmaps (`when.html`), and the editorial mix of topics by month (`mix.html`). The last two are computed in the browser from

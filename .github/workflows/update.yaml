@@ -4,9 +4,10 @@ on:
     branches: [main]
   schedule:
     - cron: "0 * * * *"
+  workflow_dispatch:
 
-# Runs of this workflow and of get-alerts.yml all commit to main, so they take turns
-# instead of overlapping and racing each other's pushes.
+# Runs all commit to main, so they take turns instead of overlapping and racing each
+# other's pushes.
 concurrency:
   group: commits-to-main
   cancel-in-progress: false
@@ -32,7 +33,14 @@ jobs:
       - name: Install Firefox for Playwright
         run: python -m playwright install --with-deps firefox  # get_alerts.py only uses Firefox
 
-      - name: Run script
+      - name: Write cookies file
+        # Optional: get_alerts.py runs without cookies when the secret is not set.
+        env:
+          COOKIES_JSON: ${{ secrets.COOKIES_JSON }}
+        run: |
+          if [ -n "$COOKIES_JSON" ]; then printf '%s' "$COOKIES_JSON" > cookies.json; fi
+
+      - name: Collect new alerts
         run: python get_alerts.py
 
       - name: Cache embedding model
