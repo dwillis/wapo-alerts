@@ -49,6 +49,7 @@
     <p class="mix-note">Topics are the audience each alert was sent to, as tagged by the Post, so a shift can reflect a change
       in how alerts are targeted as well as in what is covered. From August 2025 to February 2026, for example, most
       politics, national and section alerts went out under Breaking news. <span id="partial-note"></span></p>
+    <p class="gap-note" id="gap-note"></p>
     <details class="table-view"><summary>View as table</summary><div class="scroll" id="table"></div></details>
   </section>
 
@@ -67,6 +68,7 @@
 <div class="mix-tip" id="tip" role="presentation"></div>
 
 <script type="module">
+import { findGaps, missingDays, describeGaps } from './common.js';
 const TOPIC_NAMES = {
   'breaking-news': 'Breaking news', editors_picks: 'Editors’ picks', news_quiz: 'News quiz',
   the7_briefs: 'The 7', us: 'U.S.', special_report: 'Special report', whats_new: 'What’s new',
@@ -100,10 +102,12 @@ const pct = (v, d = 0) => `${(v * 100).toFixed(d)}%`;
 
 let months = [];      // [{key, label, n, g: [counts per group], t: {topic: count}, partial}]
 let topicsSeen = [];
+let gaps = [];
 let measure = 'share';
 
 async function init() {
   const raw = await fetch('alerts-lite.json').then(r => r.json());
+  gaps = findGaps(raw.map(a => Date.parse(a.d)));
   const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit' });
   const byMonth = new Map();
   const totals = {};
@@ -124,6 +128,8 @@ async function init() {
     m.date = new Date(y, mo - 1, 1);
     m.label = m.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
     m.partial = m.key === nowKey;
+    const end = new Date(y, mo, 1).getTime();
+    m.missing = missingDays(gaps, m.date.getTime(), end);
   });
   topicsSeen = Object.keys(totals).sort((a, b) => totals[b] - totals[a]);
 
@@ -134,6 +140,11 @@ async function init() {
   }).join('; ');
   const last = months[months.length - 1];
   $('partial-note').textContent = last.partial ? `${last.label} is still in progress.` : '';
+  const hit = months.filter(m => m.missing >= 2);
+  $('gap-note').textContent = hit.length
+    ? `No alerts were collected ${describeGaps(gaps.filter(g => g.end - g.start >= 2 * 864e5)).join(', ')}, most likely because the collector was not running. `
+      + `Hatched months (${hit.map(m => m.label).join(', ')}) are missing at least two days: their counts are too low, and their shares come from fewer alerts.`
+    : '';
 
   $('m-share').onclick = () => setMeasure('share');
   $('m-count').onclick = () => setMeasure('count');
@@ -251,6 +262,16 @@ function drawChart() {
     });
   }
 
+  // Hatch months with at least two days of alerts missing.
+  const half = n > 1 ? iw / (n - 1) / 2 : iw / 2;
+  svg += `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="6" class="hatch-line"/></pattern></defs>`;
+  shown.forEach((m, i) => {
+    if (m.missing < 2) return;
+    const x0 = Math.max(padL, x(i) - half), x1 = Math.min(padL + iw, x(i) + half);
+    const yTop = measure === 'share' ? padT : y(m.n);
+    svg += `<rect class="gapband" x="${x0}" y="${yTop}" width="${x1 - x0}" height="${padT + ih - yTop}"/>`;
+  });
   svg += `<line class="cross" id="cross" x1="0" x2="0" y1="${padT}" y2="${padT + ih}" style="display:none"/>
     <rect class="hover" x="${padL}" y="${padT}" width="${iw}" height="${ih}"/></svg>`;
   el.innerHTML = svg;
@@ -262,7 +283,8 @@ function drawChart() {
     const i = Math.max(0, Math.min(n - 1, Math.round(((px - padL) / iw) * (n - 1))));
     const m = shown[i];
     cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.style.display = '';
-    tip.innerHTML = `<strong>${m.label}${m.partial ? ' (so far)' : ''}</strong> · ${m.n.toLocaleString()} alerts<table>${
+    tip.innerHTML = `<strong>${m.label}${m.partial ? ' (so far)' : ''}</strong> · ${m.n.toLocaleString()} alerts${
+      m.missing >= 1 ? `<div class="tip-warn">No alerts collected for ${Math.round(m.missing)} days this month</div>` : ''}<table>${
       GROUPS.map((g, gi) => ({ g, gi })).reverse().map(({ g, gi }) =>
         `<tr><td><span class="sw" style="background:${col[gi]}"></span>${esc(g.name)}</td><td>${pct(m.g[gi] / m.n)}</td><td>${m.g[gi]}</td></tr>`).join('')
     }</table>`;

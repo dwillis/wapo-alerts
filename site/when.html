@@ -61,13 +61,14 @@
   </section>
 
   <footer>
-    Times are when each alert was sent, converted to U.S. Eastern time (including daylight saving).
+    Times are when each alert was sent, converted to U.S. Eastern time (including daylight saving).<span id="gap-foot"></span>
     Not affiliated with The Washington Post.
   </footer>
 </div>
 <div class="tooltip" id="tooltip" role="presentation"></div>
 
 <script type="module">
+import { findGaps, describeGaps } from './common.js';
 const TOPIC_NAMES = {
   'breaking-news': 'Breaking news', editors_picks: 'Editors’ picks', news_quiz: 'News quiz',
   the7_briefs: 'The 7', us: 'U.S.', special_report: 'Special report', whats_new: 'What’s new',
@@ -91,6 +92,8 @@ let alerts = [];
 
 async function init() {
   const raw = await fetch('alerts-lite.json').then(r => r.json());
+  const gaps = findGaps(raw.map(a => Date.parse(a.d)));
+  if (gaps.length) $('gap-foot').textContent = ` No alerts were collected ${describeGaps(gaps).join(', ')}; those days are simply absent here, which barely changes the patterns.`;
   const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hourCycle: 'h23' });
   alerts = raw.map(a => {
     const t = new Date(a.d);

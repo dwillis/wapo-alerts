@@ -312,3 +312,10 @@ section.block { border-top: 1px solid var(--rule); margin-top: 28px; padding-top
   .tl-axis { grid-template-columns: minmax(0, 1fr) 64px; }
   .tl-axis .tl-label { display: none; }
 }
+
+/* Stretches with no alerts collected */
+.gapband { fill: url(#hatch); }
+.hatch-line { stroke: var(--ink-3); stroke-width: 1.5; opacity: 0.45; }
+.gap-note { font-size: 0.8125rem; color: var(--ink-3); margin: 8px 0 0; max-width: 80ch; }
+.gap-note:empty { display: none; }
+.tip-warn { color: var(--ink-3); font-size: 0.75rem; margin-top: 2px; }

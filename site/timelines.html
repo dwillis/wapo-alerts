@@ -61,6 +61,7 @@
       <h2 id="tl-title">Stories</h2>
       <span class="meta" id="tl-meta"></span>
     </div>
+    <p class="gap-note" id="gap-note"></p>
     <div class="tl-axis" id="axis" aria-hidden="true"></div>
     <ol class="tl-rows" id="rows"></ol>
     <button class="more" id="more" type="button" hidden>Show more</button>
@@ -77,6 +78,7 @@
 <div class="tooltip" id="tooltip" role="presentation"></div>
 
 <script type="module">
+import { findGaps, gapsIn, gapSentence } from './common.js';
 const TOPIC_NAMES = {
   'breaking-news': 'Breaking news', editors_picks: 'Editors’ picks', news_quiz: 'News quiz',
   the7_briefs: 'The 7', us: 'U.S.', special_report: 'Special report', whats_new: 'What’s new',
@@ -94,7 +96,7 @@ const dayFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric',
 const etDay = t => { const p = Object.fromEntries(dayFmt.formatToParts(new Date(t)).map(x => [x.type, x.value])); return Date.UTC(p.year, p.month - 1, p.day) / DAY; };
 const dayOf = (t, s) => etDay(t) - etDay(s.t0) + 1;
 
-let alerts = [], stories = [], shown = [], visible = 0, view = 'aligned', open = new Set();
+let alerts = [], stories = [], shown = [], visible = 0, view = 'aligned', open = new Set(), gaps = [];
 
 async function init() {
   const [lite, tl] = await Promise.all([
@@ -106,6 +108,7 @@ async function init() {
     return;
   }
   alerts = lite.map(a => ({ ...a, t: Date.parse(a.d) }));
+  gaps = findGaps(alerts.map(a => a.t));
   stories = tl.stories.map(s => {
     const ts = s.rows.map(i => alerts[i].t);
     return { ...s, ts, t0: ts[0], t1: ts[ts.length - 1], n: s.rows.length,
@@ -204,10 +207,18 @@ function drawAxis() {
   const minGap = view === 'aligned' ? 40 : 64;
   let last = -Infinity;
   ticks = ticks.filter(t => { const px = x(t.v); if (px - last < minGap) return false; last = px; return true; });
-  $('axis').querySelector('.tl-plot').innerHTML = `<svg width="${W}" height="22">${ticks.map(t =>
+  const bands = view === 'calendar' ? gapsIn(gaps, lo, hi) : [];
+  $('gap-note').textContent = view === 'calendar' ? gapSentence(bands) : '';
+  $('axis').querySelector('.tl-plot').innerHTML = `<svg width="${W}" height="22">${hatchDefs()}${bands.map(g =>
+    `<rect class="gapband" x="${x(g.start)}" y="0" width="${Math.max(2, x(g.end) - x(g.start))}" height="22"/>`).join('')}${ticks.map(t =>
     `<line x1="${x(t.v)}" x2="${x(t.v)}" y1="16" y2="22"/><text x="${x(t.v)}" y="12" text-anchor="${x(t.v) < 20 ? 'start' : 'middle'}">${t.label}</text>`).join('')}</svg>`;
   $('axis').querySelector('.tl-meta').textContent = view === 'aligned' ? 'Days after first alert' : '';
-  return { x, W, ticks };
+  return { x, W, ticks, bands };
+}
+
+function hatchDefs() {
+  return `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="6" class="hatch-line"/></pattern></defs>`;
 }
 
 /* ---------- rows ---------- */
@@ -221,10 +232,10 @@ function drawRows() {
   }
   // Render once to measure the plot width, then draw the marks.
   $('rows').innerHTML = list.map(rowShell).join('');
-  const { x, W, ticks } = drawAxis();
+  const { x, W, ticks, bands } = drawAxis();
   $('rows').querySelectorAll('.tl-row').forEach(el => {
     const s = shown.find(o => o.id === Number(el.dataset.id));
-    el.querySelector('.tl-plot').innerHTML = marks(s, x, W, ticks);
+    el.querySelector('.tl-plot').innerHTML = marks(s, x, W, ticks, bands);
   });
   $('more').hidden = visible >= shown.length;
   $('more').textContent = `Show more (${(shown.length - visible).toLocaleString()} left)`;
@@ -244,12 +255,13 @@ function rowShell(s) {
   </li>`;
 }
 
-function marks(s, x, W, ticks) {
+function marks(s, x, W, ticks, bands) {
   const off = view === 'aligned' ? s.t0 : 0;
   const pts = s.ts.map(t => x(t - off));
   const y = 13;
   let svg = `<svg width="${W}" height="26" role="img" aria-label="${s.n} alerts over ${s.days.toFixed(1)} days">`;
   if (view === 'aligned') svg += ticks.map(t => `<line class="g" x1="${x(t.v)}" x2="${x(t.v)}" y1="2" y2="24"/>`).join('');
+  else svg += bands.map(g => `<rect class="gapband" x="${x(g.start)}" y="0" width="${Math.max(2, x(g.end) - x(g.start))}" height="26"/>`).join('');
   svg += `<line class="span" x1="${pts[0]}" x2="${Math.max(pts[pts.length - 1], pts[0] + 1)}" y1="${y}" y2="${y}"/>`;
   svg += s.rows.map((r, k) => `<circle cx="${pts[k]}" cy="${y}" r="4.5" data-tip="${esc(tipText(alerts[r], s))}"/>`).join('');
   return svg + '</svg>';

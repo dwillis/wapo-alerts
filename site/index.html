@@ -61,6 +61,7 @@
       <span class="meta" id="trend-meta"></span>
     </div>
     <div class="chart" id="chart"></div>
+    <p class="gap-note" id="gap-note"></p>
     <details class="table-view"><summary>View as table</summary><div class="scroll" id="chart-table"></div></details>
   </section>
 
@@ -83,6 +84,7 @@
 <div class="tooltip" id="tooltip" role="presentation"></div>
 
 <script type="module">
+import { findGaps, gapsIn, missingDays, gapSentence } from './common.js';
 const TRANSFORMERS_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
 const QUERY_PREFIX = 'Represent this sentence for searching relevant passages: ';
 const PAGE_SIZE = 40;
@@ -119,6 +121,7 @@ async function init() {
   ]);
   alerts.forEach((a, i) => { a.t = new Date(a.d); a.row = i; state.index.set(a.id, a); });
   state.alerts = alerts;
+  state.gaps = findGaps(alerts.map(a => +a.t));
   state.meta = meta && meta.count === alerts.length ? meta : null;
 
   const first = alerts[alerts.length - 1]?.t;
@@ -321,7 +324,15 @@ function renderChart(items) {
       svg += `<text x="${padL + i * bw}" y="${H - 4}">${lbl}</text>`;
     }
   });
-  svg += '</g><g>';
+  svg += '</g>';
+  // Shade stretches with no alerts collected, so they don't read as quiet news.
+  const binMs = (unit === 'week' ? 7 : 1) * 864e5, t0 = +bins[0].d, tEnd = t0 + bins.length * binMs;
+  const tx = t => padL + ((Math.min(Math.max(t, t0), tEnd) - t0) / binMs) * bw;
+  const shown = gapsIn(state.gaps, t0, tEnd);
+  svg += `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="6" class="hatch-line"/></pattern></defs>`;
+  svg += shown.map(g => `<rect class="gapband" x="${tx(g.start)}" y="${padT}" width="${Math.max(2, tx(g.end) - tx(g.start))}" height="${ih}"/>`).join('');
+  svg += '<g>';
   bins.forEach((b, i) => {
     const x = padL + i * bw + gap / 2, w = Math.max(0.5, bw - gap);
     const h = (b.n / nice) * ih, r = Math.min(2, w / 2, h);
@@ -331,6 +342,7 @@ function renderChart(items) {
   svg += '</g></svg>';
   $('chart').innerHTML = svg;
 
+  $('gap-note').textContent = gapSentence(shown);
   const total = items.length;
   $('trend-meta').textContent = `${total.toLocaleString()} ${total === 1 ? 'alert' : 'alerts'}`;
 
@@ -339,7 +351,9 @@ function renderChart(items) {
     el.addEventListener('mouseenter', () => {
       const b = bins[+el.dataset.i];
       const r = el.getBoundingClientRect();
-      tip.textContent = `${unit === 'week' ? 'Week of ' : ''}${fmtD(b.d)}: ${b.n} ${b.n === 1 ? 'alert' : 'alerts'}`;
+      const miss = missingDays(state.gaps, +b.d, +b.d + binMs);
+      tip.textContent = `${unit === 'week' ? 'Week of ' : ''}${fmtD(b.d)}: ${b.n} ${b.n === 1 ? 'alert' : 'alerts'}${
+        miss >= 0.5 ? ` (none collected for ${miss >= 1.5 ? `${Math.round(miss)} days` : 'about a day'})` : ''}`;
       tip.style.left = `${r.left + r.width / 2 + scrollX}px`;
       tip.style.top = `${r.top + scrollY + ih * (1 - b.n / nice) - 6}px`;
       tip.style.display = 'block';
