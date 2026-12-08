@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrections — Post Alerts</title>
+<meta name="description" content="Washington Post push alerts that corrected an earlier alert, shown against the alert they fixed.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap wide">
+  <header class="masthead">
+    <div class="top">
+      <h1>Post Alerts</h1>
+      <nav aria-label="Data">
+        <a href="latest.rss">RSS</a>
+        <a href="https://github.com/dwillis/wapo-alerts/blob/main/alerts.csv">CSV</a>
+        <a href="https://github.com/dwillis/wapo-alerts">GitHub</a>
+      </nav>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a href="./">Search</a>
+      <a href="map.html">Story map</a>
+      <a href="timelines.html">Timelines</a>
+      <a href="when.html">Time of day</a>
+      <a href="mix.html">Editorial mix</a>
+      <a href="corrections.html" aria-current="page">Corrections</a>
+    </nav>
+  </header>
+
+  <p class="lede">When an alert gets something wrong, the Post sends another to fix it. Here is every correction in
+    the archive, set against the alert it fixed, with the words that changed marked.</p>
+
+  <p class="heat-summary" id="summary"></p>
+
+  <section aria-labelledby="cx-chart-title">
+    <div class="section-head">
+      <h2 id="cx-chart-title">Time to correct</h2>
+      <div class="seg" role="group" aria-label="Show corrections of">
+        <button type="button" data-kind="" aria-pressed="true">All</button>
+        <button type="button" data-kind="fact" aria-pressed="false"><i class="cx-sw fact"></i>Facts</button>
+        <button type="button" data-kind="link" aria-pressed="false"><i class="cx-sw link"></i>Links</button>
+      </div>
+    </div>
+    <div class="cx-strip" id="strip"></div>
+  </section>
+
+  <section aria-labelledby="cx-list-title">
+    <div class="section-head" style="margin-top:24px">
+      <h2 id="cx-list-title">Corrections</h2>
+      <span class="meta" id="meta"></span>
+    </div>
+    <ol class="cx-list" id="list"></ol>
+  </section>
+
+  <footer>
+    A correction is an alert whose headline starts with “Correction,” “Corrects link” or “Corrected link,” or says
+    what an earlier alert got wrong. The alert it fixed is the one sent in the two days before it that is closest in
+    meaning, by <a href="https://huggingface.co/BAAI/bge-small-en-v1.5">embeddings</a>. Corrections the Post made
+    without saying so, by quietly resending an alert, are not counted. Times are U.S. Eastern. Not affiliated with
+    The Washington Post.
+  </footer>
+</div>
+<div class="tooltip cx-tip" id="tooltip" role="presentation"></div>
+
+<script type="module">
+const TOPIC_NAMES = {
+  'breaking-news': 'Breaking news', editors_picks: 'Editors’ picks', news_quiz: 'News quiz',
+  the7_briefs: 'The 7', us: 'U.S.', special_report: 'Special report', whats_new: 'What’s new',
+};
+const topicName = k => TOPIC_NAMES[k] || (k ? k.replace(/[_-]/g, ' ').replace(/^\w/, c => c.toUpperCase()) : 'Other');
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TZ = 'America/New_York';
+const fmtDate = t => new Date(t).toLocaleDateString('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric' });
+const fmtTime = t => new Date(t).toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+const fmtMin = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ''}`;
+const KIND = { fact: 'Fact', link: 'Link' };
+
+let items = [], kind = '';
+
+// Word-level diff: marks the words of `a` missing from `b` and the words of `b` missing from `a`.
+// Typographic quotes are compared as plain ones, so a curly apostrophe alone is not a change.
+function diff(a, b) {
+  const A = a.split(/\s+/).filter(Boolean), B = b.split(/\s+/).filter(Boolean);
+  const norm = w => w.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').toLowerCase();
+  const nA = A.map(norm), nB = B.map(norm);
+  const L = Array.from({ length: A.length + 1 }, () => new Uint16Array(B.length + 1));
+  for (let i = A.length - 1; i >= 0; i--)
+    for (let j = B.length - 1; j >= 0; j--)
+      L[i][j] = nA[i] === nB[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const keepA = new Array(A.length).fill(false), keepB = new Array(B.length).fill(false);
+  for (let i = 0, j = 0; i < A.length && j < B.length;) {
+    if (nA[i] === nB[j]) { keepA[i++] = keepB[j++] = true; }
+    else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+  }
+  const mark = (W, keep, tag) => W.map((w, i) => keep[i] ? esc(w) : `<${tag}>${esc(w)}</${tag}>`).join(' ')
+    .replace(new RegExp(`</${tag}> <${tag}>`, 'g'), ' ');
+  return { a: mark(A, keepA, 'del'), b: mark(B, keepB, 'ins'), same: keepA.every(Boolean) && keepB.every(Boolean) };
+}
+
+async function init() {
+  const data = await fetch('corrections.json').then(r => { if (!r.ok) throw new Error('corrections'); return r.json(); });
+  items = data.items.map((x, n) => ({ ...x, n, t: Date.parse(x.correction.d), t0: Date.parse(x.original.d) }));
+  const facts = items.filter(x => x.kind === 'fact').length;
+  const mins = items.map(x => x.minutes).sort((a, b) => a - b);
+  const median = mins.length % 2 ? mins[(mins.length - 1) / 2] : Math.round((mins[mins.length / 2 - 1] + mins[mins.length / 2]) / 2);
+  const share = (100 * items.length / data.n).toFixed(1);
+  $('summary').textContent = `${items.length} of ${data.n.toLocaleString()} alerts (${share}%) corrected an earlier one: `
+    + `${facts} fixed a fact and ${items.length - facts} a broken link. The median correction came ${fmtMin(median)} `
+    + `after the original; the slowest took ${fmtMin(mins[mins.length - 1])}.`;
+
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    kind = b.dataset.kind;
+    document.querySelectorAll('.seg button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    render();
+  }));
+  addEventListener('resize', () => drawStrip());
+  render();
+}
+
+function shownItems() { return items.filter(x => !kind || x.kind === kind); }
+
+function render() {
+  const shown = shownItems();
+  $('meta').textContent = `${shown.length} correction${shown.length === 1 ? '' : 's'}`;
+  $('list').innerHTML = shown.map(item).join('');
+  drawStrip();
+}
+
+function item(x) {
+  const h = diff(x.original.h, x.fixed);
+  const label = /^\s*(correction|corrects link|corrected link|corrects)\s*:\s*/i;
+  const s = diff(x.original.s || '', (x.correction.s || '').replace(label, ''));
+  const unchanged = h.same ? `<p class="cx-same">Same headline${x.kind === 'link' ? '; only the link was fixed' : s.same ? '' : '; the summary changed'}.</p>` : '';
+  const sums = s.same || !(x.original.s || x.correction.s) ? '' : `<details class="cx-sums"${h.same && x.kind === 'fact' ? ' open' : ''}><summary>Summaries</summary>
+      <div class="cx-row"><span class="cx-lab">Sent</span><p>${s.a}</p></div>
+      <div class="cx-row"><span class="cx-lab">Fix</span><p>${s.b}</p></div></details>`;
+  const link = (a, html) => a.u ? `<a href="${esc(a.u)}">${html}</a>` : html;
+  return `<li class="cx-item" id="c-${x.n}">
+    <div class="cx-meta"><span class="cx-kind ${x.kind}">${KIND[x.kind]}</span>
+      ${fmtDate(x.t)} · ${esc(topicName(x.correction.k))} · corrected after ${fmtMin(x.minutes)}</div>
+    ${x.note ? `<p class="cx-note">${esc(x.note)}</p>` : ''}
+    <div class="cx-row"><span class="cx-lab">Sent ${fmtTime(x.t0)}</span><p class="cx-h">${link(x.original, h.a)}</p></div>
+    <div class="cx-row"><span class="cx-lab">Fix ${fmtTime(x.t)}</span><p class="cx-h">${link(x.correction, h.b)}</p></div>
+    ${unchanged}${sums}
+  </li>`;
+}
+
+// One dot per correction along a time-to-correct axis, stacked where they would overlap.
+function drawStrip() {
+  const shown = shownItems(), box = $('strip');
+  const W = box.clientWidth || 800, R = 6, padL = 8, padR = 24;
+  const maxH = Math.max(1, Math.ceil(Math.max(...items.map(x => x.minutes)) / 60));
+  const x = m => padL + (W - padL - padR) * m / (maxH * 60);
+  const placed = [];
+  const dots = shown.slice().sort((a, b) => a.minutes - b.minutes).map(it => {
+    const cx = x(it.minutes); let level = 0;
+    while (placed.some(p => p.level === level && Math.abs(p.cx - cx) < 2 * R + 1)) level++;
+    placed.push({ cx, level }); return { it, cx, level };
+  });
+  const levels = Math.max(1, ...dots.map(d => d.level + 1));
+  const base = 8 + levels * (2 * R + 2), H = base + 30;
+  const ticks = Array.from({ length: maxH + 1 }, (_, h) => h);
+  box.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Minutes from each original alert to its correction">
+    ${ticks.map(h => `<line class="g" x1="${x(h * 60)}" x2="${x(h * 60)}" y1="4" y2="${base + 4}"/>
+      <text x="${x(h * 60)}" y="${base + 22}" text-anchor="${h ? 'middle' : 'start'}">${h ? `${h} hr` : '0'}</text>`).join('')}
+    <line class="axis" x1="${padL}" x2="${W - padR}" y1="${base + 4}" y2="${base + 4}"/>
+    ${dots.map(d => `<circle class="cx-dot ${d.it.kind}" data-n="${d.it.n}" cx="${d.cx}" cy="${base - R - d.level * (2 * R + 2)}" r="${R}">
+      <title>${esc(fmtMin(d.it.minutes))}: ${esc(d.it.fixed)}</title></circle>`).join('')}
+  </svg>`;
+  const tip = $('tooltip');
+  box.querySelectorAll('.cx-dot').forEach(c => {
+    const it = items[+c.dataset.n];
+    c.addEventListener('mouseenter', e => {
+      tip.innerHTML = `<strong>${fmtMin(it.minutes)}</strong> · ${fmtDate(it.t)}<br>${esc(it.fixed)}`;
+      tip.style.display = 'block'; move(e);
+    });
+    c.addEventListener('mousemove', move);
+    c.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+    c.addEventListener('click', () => {
+      const el = $(`c-${it.n}`); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    });
+  });
+  function move(e) {
+    const r = tip.getBoundingClientRect();
+    tip.style.left = `${Math.min(innerWidth - r.width - 8, e.clientX + 12)}px`;
+    tip.style.top = `${Math.max(8, e.clientY - r.height - 12)}px`;
+  }
+}
+
+init().catch(() => { $('summary').textContent = 'The corrections are being built. Please check back in an hour.'; });
+</script>
+</body>
+</html>
