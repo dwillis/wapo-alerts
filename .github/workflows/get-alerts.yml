@@ -5,6 +5,11 @@ on:
     - cron: '0 * * * *'  # every hour
   workflow_dispatch:
 
+# Shares a queue with update.yaml, which also commits to main.
+concurrency:
+  group: commits-to-main
+  cancel-in-progress: false
+
 jobs:
   get-alerts:
     runs-on: ubuntu-latest

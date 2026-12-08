@@ -15,6 +15,10 @@ The site in `site/` is a searchable archive of the alerts, published to GitHub P
   distinctive words. Existing dots keep their positions from run to run (cached in `map_layout.json`); new alerts are
   placed among their nearest neighbours, and the whole layout is recomputed once 10% of alerts were placed that way.
 
+`build_site.sh` runs all of these after `get_alerts.py`. The update workflow shares a queue with the Get Alerts workflow
+so their commits to `main` never overlap; if `main` moves anyway, it rebuilds on top of it, merging in the alerts it
+fetched with `merge_alerts.py`.
+
 The site has four pages: search (`index.html`), the story map (`map.html`), time-of-day heatmaps (`when.html`),
 and the editorial mix of topics by month (`mix.html`). The last two are computed in the browser from
 `alerts-lite.json`.
