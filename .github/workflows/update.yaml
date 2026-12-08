@@ -1,7 +1,7 @@
 name: Update alerts
 on:
   push:
-    push:
+    branches: [main]
   schedule:
     - cron: "0 * * * *"
 
