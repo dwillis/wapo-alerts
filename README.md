@@ -28,6 +28,16 @@ rebuilds the site, commits, and deploys to GitHub Pages. Runs queue rather than 
 rebuilds on top of it, merging in the alerts it fetched with `merge_alerts.py`. The full archive is published at
 `alerts.json` on the site but committed only once, at the top of the repository.
 
+Two checks guard the archive:
+
+- `check_site.py` runs at the end of `build_site.sh`. It confirms that every data file parses, that they all describe
+  the same alerts, that `alerts.json` has not shrunk since the last commit, and that every file a page loads exists.
+  If anything fails, the run stops before committing, and GitHub Pages keeps serving the last good site.
+- `check_collector.py` runs after each collection. `get_alerts.py` succeeds even when the API returns nothing new, so
+  a broken collector looks like a quiet news day. When no alert has arrived for 30 hours (the longest quiet stretch
+  outside known outages is under 23), the workflow opens an issue labelled `collector-stopped`, and closes it once
+  alerts arrive again.
+
 The site has six pages: search (`index.html`), the story map (`map.html`), story timelines (`timelines.html`),
 time-of-day heatmaps (`when.html`), the editorial mix of topics by month (`mix.html`), and corrections
 (`corrections.html`), where each corrected alert is shown against its original with the changed words marked. The last two are computed in the browser from

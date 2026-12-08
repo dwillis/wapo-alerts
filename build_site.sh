@@ -12,3 +12,4 @@ python make_corrections.py
 # The full archive is served from the site but not committed there (it is ignored by git),
 # so the repository does not hold a second copy of it.
 cp alerts.json site/alerts.json
+python check_site.py  # stops here, before anything is committed or deployed, if the build looks wrong

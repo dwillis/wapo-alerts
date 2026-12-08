@@ -15,6 +15,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # commit the new data
+      issues: write     # open and close the "collector stopped" issue
     steps:
       - name: "Check out this repo"
         uses: actions/checkout@v4
@@ -42,6 +45,42 @@ jobs:
 
       - name: Collect new alerts
         run: python get_alerts.py
+
+      # get_alerts.py succeeds even when the API returns nothing new, so a broken collector looks like a
+      # quiet news day (in April 2026 that lasted 13 days). Open an issue when no alert has arrived for 30
+      # hours, which GitHub emails to watchers, and close it once alerts come in again.
+      - name: Check that alerts are still arriving
+        id: fresh
+        if: ${{ !cancelled() }}
+        run: python check_collector.py
+
+      - name: Open or close the "collector stopped" issue
+        if: ${{ !cancelled() && steps.fresh.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          STALE: ${{ steps.fresh.outputs.stale }}
+          HOURS: ${{ steps.fresh.outputs.hours }}
+          NEWEST: ${{ steps.fresh.outputs.newest }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          LABEL=collector-stopped
+          open=$(gh api "repos/$REPO/issues?state=open&labels=$LABEL" --jq '.[0].number // empty')
+          if [ "$STALE" = "true" ] && [ -z "$open" ]; then
+            gh api "repos/$REPO/labels" -f name=$LABEL -f color=d73a4a \
+              -f description="No new alerts are being collected" >/dev/null 2>&1 || true
+            gh api "repos/$REPO/issues" -f title="No new alerts collected for $HOURS hours" -f "labels[]=$LABEL" \
+              -f body="The newest alert in \`alerts.json\` was sent at $NEWEST, $HOURS hours ago. Between real outages the archive has never gone more than 23 hours without an alert, so the collector has most likely stopped working: the alerts API may be returning an empty or stale list, blocking the request, or the cookies in the \`COOKIES_JSON\` secret may have expired.
+
+          The run that noticed: $RUN_URL
+
+          This issue closes itself once new alerts arrive." --jq '"Opened issue #\(.number)"'
+          elif [ "$STALE" != "true" ] && [ -n "$open" ]; then
+            gh api "repos/$REPO/issues/$open/comments" -f body="Alerts are arriving again; the newest was sent at $NEWEST. Closing. Run: $RUN_URL" >/dev/null
+            gh api -X PATCH "repos/$REPO/issues/$open" -f state=closed -f state_reason=completed --jq '"Closed issue #\(.number)"'
+          else
+            echo "Nothing to change (stale=$STALE, open issue=${open:-none})"
+          fi
 
       - name: Cache embedding model
         uses: actions/cache@v4
