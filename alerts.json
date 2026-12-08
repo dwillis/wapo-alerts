@@ -501779,5 +501779,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "181e5d60-f35c-11f1-9a7b-000000a1ace5",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "One school subject is the best predictor of future earnings",
+            "ios": {
+                "alert": {
+                    "body": "One school subject is the best predictor of future earnings",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/08/more-high-school-math-could-help-students-earn-more-adults/",
+                        "datetime": "2026-12-08T23:07:08.777000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b188d9c56e83a3000000025",
+                        "targetTopic": "opinions",
+                        "text": "More math instruction could help students prepare for college and the labor market."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
