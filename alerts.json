@@ -501107,5 +501107,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "152483c3-f2ab-11f1-a8de-00000a1ace1d",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "She went viral for \u2018Marry Lisa\u2019 billboards. A year later, she\u2019s in love.",
+            "ios": {
+                "alert": {
+                    "body": "She went viral for \u2018Marry Lisa\u2019 billboards. A year later, she\u2019s in love.",
+                    "title": "Signs of Affection"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/nation/2026/12/07/she-went-viral-marry-lisa-billboards-year-later-shes-love/",
+                        "datetime": "2026-12-08T02:00:03.021000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1764a35654103000000020",
+                        "targetTopic": "editors_picks",
+                        "text": "A Bay Area woman\u2019s quest to find a partner elicited marriage proposals and threats from self-described \u201cincels.\u201d It was a rocky ride that ultimately worked."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "3a930df1-f299-11f1-ac69-00000a1aced5",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Schumer lays out Democrats\u2019 agenda in new Senate, vows to pursue \u2018economic populism with a middle American flavor\u2019",
+            "ios": {
+                "alert": {
+                    "body": "Schumer lays out Democrats\u2019 agenda in new Senate, vows to pursue \u2018economic populism with a middle American flavor\u2019",
+                    "title": "Politics Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/07/schumer-sets-democratic-agenda-economic-populism-with-middle-american-flavor/",
+                        "datetime": "2026-12-07T23:52:14.834000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1746aebec1773000000020",
+                        "targetTopic": "politics",
+                        "text": "The incoming majority leader said Democrats plan to push immediate legislation to ban stock trading for government officials, reverse cuts to Medicaid and Affordable Care Act enhanced subsidies, and repeal the president\u2019s tariffs. He also vowed to \u201cdo everything we can to cut the funding for the war\u201d with Iran."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
