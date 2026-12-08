@@ -85,7 +85,7 @@ const TRANSFORMERS_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers
 const QUERY_PREFIX = 'Represent this sentence for searching relevant passages: ';
 const PAGE_SIZE = 40;
 const SEMANTIC_LIMIT = 300;      // most results a semantic query returns
-const SEMANTIC_MIN_SCORE = 0.45; // below this, matches are rarely related
+const SEMANTIC_MIN_SCORE = 0.70; // below this, matches are usually only loosely related
 
 const TOPIC_NAMES = {
   'breaking-news': 'Breaking news', editors_picks: 'Editors’ picks', news_quiz: 'News quiz',
