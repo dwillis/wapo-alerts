@@ -15,8 +15,9 @@ The site in `site/` is a searchable archive of the alerts, published to GitHub P
   distinctive words. Existing dots keep their positions from run to run (cached in `map_layout.json`); new alerts are
   placed among their nearest neighbours, and the whole layout is recomputed once 10% of alerts were placed that way.
 
-The site has three pages: search (`index.html`), the story map (`map.html`), and time-of-day heatmaps
-(`when.html`), which are computed in the browser from `alerts-lite.json`.
+The site has four pages: search (`index.html`), the story map (`map.html`), time-of-day heatmaps (`when.html`),
+and the editorial mix of topics by month (`mix.html`). The last two are computed in the browser from
+`alerts-lite.json`.
 
 Semantic search runs entirely in the browser: the page loads the same model with
 [transformers.js](https://huggingface.co/docs/transformers.js), embeds the query and ranks alerts by cosine

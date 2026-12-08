@@ -235,3 +235,33 @@ footer { border-top: 1px solid var(--rule); margin: 40px 0 0; padding: 16px 0 40
 .multiples figcaption span { color: var(--ink-3); font-weight: 400; }
 .multiples .peak { font-size: 0.75rem; color: var(--ink-3); margin-top: 2px; }
 section.block { border-top: 1px solid var(--rule); margin-top: 28px; padding-top: 16px; }
+
+/* Editorial mix */
+.mix-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 0; font-size: 0.8125rem; color: var(--ink-2); }
+.mix-legend li, .mix-tip td:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.mix-chart { margin-top: 12px; }
+.mix-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mix-chart .grid { stroke: var(--grid); stroke-width: 1; }
+.mix-chart .axis { fill: var(--ink-3); font: 11px var(--sans); }
+.mix-chart .tick { stroke: var(--ink-3); }
+.mix-chart .seam { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linejoin: round; }
+.mix-chart .partial { fill: var(--bg); opacity: 0.45; }
+.mix-chart .leader { stroke-width: 2; }
+.mix-chart .dlabel { fill: var(--ink); font: 600 12px var(--sans); }
+.mix-chart .dval { fill: var(--ink-3); font-weight: 400; }
+.mix-chart .cross { stroke: var(--ink); stroke-width: 1; }
+.mix-chart .hover { fill: transparent; }
+.mix-note { font-size: 0.8125rem; color: var(--ink-3); margin: 10px 0 0; max-width: 80ch; }
+.mix-tip {
+  position: absolute; pointer-events: none; display: none; z-index: 3; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  padding: 8px 10px; font-size: 0.8125rem;
+}
+.mix-tip table { border-collapse: collapse; margin-top: 6px; }
+.mix-tip td { padding: 1px 0; font-variant-numeric: tabular-nums; }
+.mix-tip td + td { text-align: right; padding-left: 14px; color: var(--ink-2); }
+.spark-area { display: block; width: 100%; height: 64px; }
+.spark-area polygon { fill: var(--bar); opacity: 0.18; }
+.spark-area polyline { fill: none; stroke: var(--bar); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.spark-area .grid { stroke: var(--grid); vector-effect: non-scaling-stroke; }

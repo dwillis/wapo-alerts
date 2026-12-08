@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial mix — Post Alerts</title>
+<meta name="description" content="How the mix of Washington Post push alerts has changed, month by month.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap wide">
+  <header class="masthead">
+    <div class="top">
+      <h1>Post Alerts</h1>
+      <nav aria-label="Data">
+        <a href="latest.rss">RSS</a>
+        <a href="https://github.com/dwillis/wapo-alerts/blob/main/alerts.csv">CSV</a>
+        <a href="https://github.com/dwillis/wapo-alerts">GitHub</a>
+      </nav>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a href="./">Search</a>
+      <a href="map.html">Story map</a>
+      <a href="when.html">Time of day</a>
+      <a href="mix.html" aria-current="page">Editorial mix</a>
+    </nav>
+  </header>
+
+  <p class="lede">What does the Post spend its alerts on? Each band is one group of topics, as a share of all
+    alerts sent that month. Hover over the chart for exact numbers.</p>
+
+  <div class="heat-controls">
+    <div class="seg" role="group" aria-label="Measure">
+      <button type="button" id="m-share" aria-pressed="true">Share of alerts</button>
+      <button type="button" id="m-count" aria-pressed="false">Number of alerts</button>
+    </div>
+  </div>
+
+  <p class="heat-summary" id="summary"></p>
+
+  <section class="mix-main" aria-labelledby="mix-title">
+    <div class="section-head" style="margin-top:16px">
+      <h2 id="mix-title">Alerts by topic group, per month</h2>
+      <span class="meta" id="mix-meta"></span>
+    </div>
+    <ul class="mix-legend" id="legend"></ul>
+    <div class="mix-chart" id="chart"></div>
+    <p class="mix-note">Topics are the audience each alert was sent to, as tagged by the Post, so a shift can reflect a change
+      in how alerts are targeted as well as in what is covered. From August 2025 to February 2026, for example, most
+      politics, national and section alerts went out under Breaking news. <span id="partial-note"></span></p>
+    <details class="table-view"><summary>View as table</summary><div class="scroll" id="table"></div></details>
+  </section>
+
+  <section class="block" aria-labelledby="topics-title">
+    <div class="section-head">
+      <h2 id="topics-title">Topic by topic</h2>
+      <span class="meta">Share of each month’s alerts · first six months → latest six</span>
+    </div>
+    <div class="multiples" id="multiples"></div>
+  </section>
+
+  <footer>
+    Months are in U.S. Eastern time. Groups: <span id="group-list"></span>. Not affiliated with The Washington Post.
+  </footer>
+</div>
+<div class="mix-tip" id="tip" role="presentation"></div>
+
+<script type="module">
+const TOPIC_NAMES = {
+  'breaking-news': 'Breaking news', editors_picks: 'Editors’ picks', news_quiz: 'News quiz',
+  the7_briefs: 'The 7', us: 'U.S.', special_report: 'Special report', whats_new: 'What’s new',
+};
+const topicName = k => TOPIC_NAMES[k] || (k ? k.replace(/[_-]/g, ' ').replace(/^\w/, c => c.toUpperCase()) : 'Other');
+
+// Stack order, bottom to top. Colours follow the validated categorical order, so neighbouring bands stay distinct.
+const GROUPS = [
+  { id: 'breaking', name: 'Breaking news', topics: ['breaking-news'] },
+  { id: 'politics', name: 'Politics', topics: ['politics'] },
+  { id: 'desks', name: 'U.S., world & local', topics: ['us', 'world', 'local'] },
+  { id: 'sections', name: 'Other sections', topics: [] }, // everything not listed elsewhere
+  { id: 'picks', name: 'Editors’ picks', topics: ['editors_picks'] },
+  { id: 'opinion', name: 'Opinion', topics: ['opinions'] },
+  { id: 'advice', name: 'Advice', topics: ['advice'] },
+  { id: 'daily', name: 'Daily products', topics: ['the7_briefs', 'news_quiz', 'whats_new'] },
+];
+const COLORS = {
+  light: ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'],
+  dark: ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263'],
+};
+const groupOf = {};
+GROUPS.forEach((g, i) => g.topics.forEach(t => { groupOf[t] = i; }));
+const OTHER = GROUPS.findIndex(g => g.id === 'sections');
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dark = matchMedia('(prefers-color-scheme: dark)');
+const colors = () => COLORS[dark.matches ? 'dark' : 'light'];
+const pct = (v, d = 0) => `${(v * 100).toFixed(d)}%`;
+
+let months = [];      // [{key, label, n, g: [counts per group], t: {topic: count}, partial}]
+let topicsSeen = [];
+let measure = 'share';
+
+async function init() {
+  const raw = await fetch('alerts-lite.json').then(r => r.json());
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit' });
+  const byMonth = new Map();
+  const totals = {};
+  for (const a of raw) {
+    const p = Object.fromEntries(fmt.formatToParts(new Date(a.d)).map(x => [x.type, x.value]));
+    const key = `${p.year}-${p.month}`;
+    let m = byMonth.get(key);
+    if (!m) byMonth.set(key, (m = { key, n: 0, g: new Array(GROUPS.length).fill(0), t: {} }));
+    m.n++; m.g[groupOf[a.k] ?? OTHER]++; m.t[a.k] = (m.t[a.k] || 0) + 1;
+    totals[a.k] = (totals[a.k] || 0) + 1;
+  }
+  months = [...byMonth.values()].sort((a, b) => a.key.localeCompare(b.key));
+  const nowKey = (() => { const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value])); return `${p.year}-${p.month}`; })();
+  // Leave out a sparse first month (the archive starts on Feb. 29, 2024); flag the month in progress.
+  while (months.length > 1 && months[0].n < 30) months.shift();
+  months.forEach(m => {
+    const [y, mo] = m.key.split('-').map(Number);
+    m.date = new Date(y, mo - 1, 1);
+    m.label = m.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    m.partial = m.key === nowKey;
+  });
+  topicsSeen = Object.keys(totals).sort((a, b) => totals[b] - totals[a]);
+
+  const others = topicsSeen.filter(k => groupOf[k] == null).map(topicName);
+  $('group-list').textContent = GROUPS.map(g => {
+    const members = g.id === 'sections' ? others : g.topics.map(topicName);
+    return members.length === 1 && members[0].startsWith(g.name.slice(0, 6)) ? g.name : `${g.name} (${members.join(', ')})`;
+  }).join('; ');
+  const last = months[months.length - 1];
+  $('partial-note').textContent = last.partial ? `${last.label} is still in progress.` : '';
+
+  $('m-share').onclick = () => setMeasure('share');
+  $('m-count').onclick = () => setMeasure('count');
+  dark.addEventListener('change', render);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+  render();
+}
+
+function setMeasure(m) {
+  measure = m;
+  $('m-share').setAttribute('aria-pressed', m === 'share');
+  $('m-count').setAttribute('aria-pressed', m === 'count');
+  render();
+}
+
+/* ---------- summary ---------- */
+
+function windowShare(list, gi) {
+  const n = list.reduce((s, m) => s + m.n, 0);
+  return n ? list.reduce((s, m) => s + m.g[gi], 0) / n : 0;
+}
+
+function summarize() {
+  const full = months.filter(m => !m.partial);
+  if (full.length < 12) return '';
+  const first = full.slice(0, 6), latest = full.slice(-6);
+  const changes = GROUPS.map((g, i) => ({ g, a: windowShare(first, i), b: windowShare(latest, i) }))
+    .map(c => ({ ...c, d: c.b - c.a })).sort((x, y) => y.d - x.d);
+  const up = changes.filter(c => c.d > 0.02), down = changes.filter(c => c.d < -0.02).reverse();
+  const span = list => `${list[0].label.split(' ')[0]}–${list[list.length - 1].label}`;
+  const phr = c => `${c.g.name.toLowerCase().replace('u.s.', 'U.S.')} (${pct(c.a)} → ${pct(c.b)})`;
+  let s = `Comparing ${span(first)} with ${span(latest)}: `;
+  if (up.length) s += `the biggest gains were in ${up.slice(0, 2).map(phr).join(' and ')}`;
+  if (up.length && down.length) s += ', while ';
+  if (down.length) s += `${down.slice(0, 2).map(phr).join(' and ')} shrank the most`;
+  if (!up.length && !down.length) s += 'the mix has barely changed';
+  const n1 = first.reduce((t, m) => t + m.n, 0) / first.length, n2 = latest.reduce((t, m) => t + m.n, 0) / latest.length;
+  return `${s}. The Post now sends about ${Math.round(n2)} alerts a month, compared with ${Math.round(n1)} at the start.`;
+}
+
+/* ---------- chart ---------- */
+
+function render() {
+  const total = months.reduce((s, m) => s + m.n, 0);
+  $('mix-meta').textContent = `${total.toLocaleString()} alerts · ${months.length} months`;
+  $('summary').textContent = summarize();
+  const col = colors();
+  // Legend reads top to bottom like the stack.
+  $('legend').innerHTML = GROUPS.map((g, i) => ({ g, i })).reverse()
+    .map(({ g, i }) => `<li><span class="sw" style="background:${col[i]}"></span>${esc(g.name)}</li>`).join('');
+  drawChart();
+  drawTable();
+  drawMultiples();
+}
+
+function drawChart() {
+  const el = $('chart'), col = colors();
+  // A month in progress has too few alerts to count against full months, so counts leave it out.
+  const shown = measure === 'count' ? months.filter(m => !m.partial) : months;
+  const W = el.clientWidth || 1000, H = Math.max(260, Math.min(420, W * 0.42));
+  const narrow = W < 640;
+  const padL = 40, padR = narrow ? 8 : 150, padT = 8, padB = 24;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const n = shown.length;
+  const x = i => padL + (n === 1 ? iw / 2 : (i / (n - 1)) * iw);
+  const vals = shown.map(m => m.g.map(v => (measure === 'share' ? v / m.n : v)));
+  const top = measure === 'share' ? 1 : niceMax(Math.max(...shown.map(m => m.n)));
+  const y = v => padT + ih - (v / top) * ih;
+
+  // Cumulative stack.
+  const cum = vals.map(row => { let s = 0; return row.map(v => [s, (s += v)]); });
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stacked area chart of alerts per month by topic group">`;
+  const ticks = measure === 'share' ? [0, 0.25, 0.5, 0.75, 1] : [0, top / 2, top];
+  svg += ticks.map(t => `<line class="grid" x1="${padL}" x2="${padL + iw}" y1="${y(t)}" y2="${y(t)}"/>
+    <text class="axis" x="${padL - 6}" y="${y(t) + 4}" text-anchor="end">${measure === 'share' ? pct(t) : t}</text>`).join('');
+
+  GROUPS.forEach((g, gi) => {
+    const upper = shown.map((_, i) => `${x(i)},${y(cum[i][gi][1])}`);
+    const lower = shown.map((_, i) => `${x(i)},${y(cum[i][gi][0])}`).reverse();
+    svg += `<polygon class="band" points="${upper.join(' ')} ${lower.join(' ')}" fill="${col[gi]}"/>`;
+  });
+  // 2px surface seams between bands.
+  GROUPS.forEach((g, gi) => {
+    if (gi === GROUPS.length - 1 && measure === 'share') return;
+    svg += `<polyline class="seam" points="${shown.map((_, i) => `${x(i)},${y(cum[i][gi][1])}`).join(' ')}"/>`;
+  });
+
+  // Year ticks on the x-axis.
+  shown.forEach((m, i) => {
+    if (m.date.getMonth() === 0 || i === 0) {
+      svg += `<line class="tick" x1="${x(i)}" x2="${x(i)}" y1="${padT + ih}" y2="${padT + ih + 4}"/>
+        <text class="axis" x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : 'middle'}">${i === 0 ? m.label : m.date.getFullYear()}</text>`;
+    }
+  });
+  const last = shown[n - 1];
+  if (last.partial) {
+    svg += `<rect class="partial" x="${x(n - 2)}" y="${padT}" width="${x(n - 1) - x(n - 2)}" height="${ih}"/>
+      <text class="axis" x="${x(n - 1)}" y="${padT + ih + 16}" text-anchor="end">so far</text>`;
+  }
+
+  // Direct labels at the right edge, for bands thick enough to hold one.
+  if (!narrow) {
+    const li = last.partial && n > 1 ? n - 2 : n - 1;
+    const placed = [];
+    GROUPS.forEach((g, gi) => {
+      const [a, b] = cum[li][gi];
+      if (y(a) - y(b) < 4) return;
+      let ly = (y(a) + y(b)) / 2;
+      if (placed.some(p => Math.abs(p - ly) < 13)) return;
+      placed.push(ly);
+      const v = measure === 'share' ? pct(vals[li][gi]) : vals[li][gi];
+      svg += `<line class="leader" x1="${x(n - 1) + 3}" x2="${x(n - 1) + 10}" y1="${ly}" y2="${ly}" stroke="${col[gi]}"/>
+        <text class="dlabel" x="${x(n - 1) + 14}" y="${ly + 4}">${esc(g.name)} <tspan class="dval">${v}</tspan></text>`;
+    });
+  }
+
+  svg += `<line class="cross" id="cross" x1="0" x2="0" y1="${padT}" y2="${padT + ih}" style="display:none"/>
+    <rect class="hover" x="${padL}" y="${padT}" width="${iw}" height="${ih}"/></svg>`;
+  el.innerHTML = svg;
+
+  const tip = $('tip'), cross = el.querySelector('#cross'), hoverRect = el.querySelector('.hover');
+  const show = evt => {
+    const r = el.querySelector('svg').getBoundingClientRect();
+    const px = (evt.clientX - r.left) * (W / r.width);
+    const i = Math.max(0, Math.min(n - 1, Math.round(((px - padL) / iw) * (n - 1))));
+    const m = shown[i];
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.style.display = '';
+    tip.innerHTML = `<strong>${m.label}${m.partial ? ' (so far)' : ''}</strong> · ${m.n.toLocaleString()} alerts<table>${
+      GROUPS.map((g, gi) => ({ g, gi })).reverse().map(({ g, gi }) =>
+        `<tr><td><span class="sw" style="background:${col[gi]}"></span>${esc(g.name)}</td><td>${pct(m.g[gi] / m.n)}</td><td>${m.g[gi]}</td></tr>`).join('')
+    }</table>`;
+    tip.style.display = 'block';
+    const sx = r.left + (x(i) / W) * r.width + scrollX, tw = tip.offsetWidth;
+    tip.style.left = `${sx + 14 + tw > scrollX + innerWidth - 8 ? sx - tw - 14 : sx + 14}px`;
+    tip.style.top = `${r.top + scrollY + 8}px`;
+  };
+  hoverRect.addEventListener('mousemove', show);
+  hoverRect.addEventListener('mouseleave', () => { tip.style.display = 'none'; cross.style.display = 'none'; });
+}
+
+function niceMax(v) {
+  const p = 10 ** Math.floor(Math.log10(v));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p;
+  return v;
+}
+
+function drawTable() {
+  $('table').innerHTML = `<table><thead><tr><th>Month</th><th>Alerts</th>${GROUPS.map(g => `<th>${esc(g.name)}</th>`).join('')}</tr></thead><tbody>${
+    months.slice().reverse().map(m => `<tr><td>${m.label}${m.partial ? '*' : ''}</td><td>${m.n}</td>${
+      m.g.map(v => `<td>${pct(v / m.n)} (${v})</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+/* ---------- small multiples ---------- */
+
+function drawMultiples() {
+  const full = months.filter(m => !m.partial);
+  const first = full.slice(0, 6), latest = full.slice(-6);
+  const share = (list, k) => { const n = list.reduce((s, m) => s + m.n, 0); return n ? list.reduce((s, m) => s + (m.t[k] || 0), 0) / n : 0; };
+  const topics = topicsSeen.filter(k => months.reduce((s, m) => s + (m.t[k] || 0), 0) >= 30);
+  const W = 260, H = 64;
+  $('multiples').innerHTML = topics.map(k => {
+    const series = months.map(m => (m.t[k] || 0) / m.n);
+    const max = Math.max(...series, 0.01);
+    const xs = i => (months.length === 1 ? W / 2 : (i / (months.length - 1)) * W);
+    const ys = v => H - 2 - (v / max) * (H - 6);
+    const line = series.map((v, i) => `${xs(i)},${ys(v)}`).join(' ');
+    const a = share(first, k), b = share(latest, k);
+    const fullSeries = series.map((v, i) => (months[i].partial ? -1 : v));
+    const peakI = fullSeries.indexOf(Math.max(...fullSeries));
+    return `<figure><figcaption>${esc(topicName(k))} <span>${pct(a)} → ${pct(b)}</span></figcaption>
+      <svg class="spark-area" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img"
+        aria-label="${esc(topicName(k))}: ${pct(a)} of alerts in the first six months, ${pct(b)} in the latest six">
+        <line class="grid" x1="0" x2="${W}" y1="${H - 2}" y2="${H - 2}"/>
+        <polygon points="0,${H - 2} ${line} ${W},${H - 2}"/><polyline points="${line}"/>
+      </svg>
+      <div class="peak">Peak ${pct(series[peakI])} in ${months[peakI].label}</div></figure>`;
+  }).join('');
+}
+
+init().catch(err => { console.error(err); $('summary').textContent = 'The alerts could not be loaded.'; });
+</script>
+</body>
+</html>
