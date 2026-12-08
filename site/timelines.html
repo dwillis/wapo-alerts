@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story timelines — Post Alerts</title>
+<meta name="description" content="The news stories The Washington Post kept pushing alerts about, and for how long.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap wide">
+  <header class="masthead">
+    <div class="top">
+      <h1>Post Alerts</h1>
+      <nav aria-label="Data">
+        <a href="latest.rss">RSS</a>
+        <a href="https://github.com/dwillis/wapo-alerts/blob/main/alerts.csv">CSV</a>
+        <a href="https://github.com/dwillis/wapo-alerts">GitHub</a>
+      </nav>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a href="./">Search</a>
+      <a href="map.html">Story map</a>
+      <a href="timelines.html" aria-current="page">Timelines</a>
+      <a href="when.html">Time of day</a>
+      <a href="mix.html">Editorial mix</a>
+    </nav>
+  </header>
+
+  <p class="lede">Which stories did the Post keep pushing, and for how long? Each row is one story: a run of alerts
+    about the same event, sent within days of each other. Each dot is an alert. Click a row to read them in order.</p>
+
+  <div class="heat-controls tl-controls">
+    <input type="search" id="q" placeholder="Filter stories, e.g. hurricane" aria-label="Filter stories by words" autocomplete="off">
+    <label>Year <select id="year"><option value="">All</option></select></label>
+    <label>At least
+      <select id="min">
+        <option value="3">3 alerts</option>
+        <option value="5" selected>5 alerts</option>
+        <option value="8">8 alerts</option>
+      </select>
+    </label>
+    <label>Sort
+      <select id="sort">
+        <option value="alerts">Most alerts</option>
+        <option value="days">Longest running</option>
+        <option value="peak">Most in one day</option>
+        <option value="recent">Most recent</option>
+      </select>
+    </label>
+    <div class="seg" role="group" aria-label="Time axis">
+      <button type="button" id="v-aligned" aria-pressed="true" title="Every story starts at day 0, so lengths can be compared">From first alert</button>
+      <button type="button" id="v-calendar" aria-pressed="false" title="Stories placed on the calendar">Calendar</button>
+    </div>
+  </div>
+
+  <p class="heat-summary" id="summary"></p>
+
+  <section class="tl" aria-labelledby="tl-title">
+    <div class="section-head" style="margin-top:16px">
+      <h2 id="tl-title">Stories</h2>
+      <span class="meta" id="tl-meta"></span>
+    </div>
+    <div class="tl-axis" id="axis" aria-hidden="true"></div>
+    <ol class="tl-rows" id="rows"></ol>
+    <button class="more" id="more" type="button" hidden>Show more</button>
+  </section>
+
+  <footer>
+    Stories are found automatically: two alerts are linked when their
+    <a href="https://huggingface.co/BAAI/bge-small-en-v1.5">embeddings</a> are similar enough, with the bar rising
+    for every day between them, and a story is a connected group of linked alerts. News quizzes, The 7 and advice
+    columns are left out because each covers many subjects. Some stories will be split or merged imperfectly.
+    Times are U.S. Eastern. Not affiliated with The Washington Post.
+  </footer>
+</div>
+<div class="tooltip" id="tooltip" role="presentation"></div>
+
+<script type="module">
+const TOPIC_NAMES = {
+  'breaking-news': 'Breaking news', editors_picks: 'Editors’ picks', news_quiz: 'News quiz',
+  the7_briefs: 'The 7', us: 'U.S.', special_report: 'Special report', whats_new: 'What’s new',
+};
+const topicName = k => TOPIC_NAMES[k] || (k ? k.replace(/[_-]/g, ' ').replace(/^\w/, c => c.toUpperCase()) : 'Other');
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DAY = 864e5;
+const PAGE = 30;
+const TZ = 'America/New_York';
+const fmtDate = (t, opts) => new Date(t).toLocaleDateString('en-US', { timeZone: TZ, ...opts });
+const fmtTime = t => new Date(t).toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+const dayFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric' });
+// Calendar day in Eastern time, as a day number, so "Day 2" means the story's second calendar day.
+const etDay = t => { const p = Object.fromEntries(dayFmt.formatToParts(new Date(t)).map(x => [x.type, x.value])); return Date.UTC(p.year, p.month - 1, p.day) / DAY; };
+const dayOf = (t, s) => etDay(t) - etDay(s.t0) + 1;
+
+let alerts = [], stories = [], shown = [], visible = 0, view = 'aligned', open = new Set();
+
+async function init() {
+  const [lite, tl] = await Promise.all([
+    fetch('alerts-lite.json').then(r => r.json()),
+    fetch('timelines.json').then(r => { if (!r.ok) throw new Error('timelines'); return r.json(); }),
+  ]);
+  if (tl.n !== lite.length) {
+    $('summary').textContent = 'The timelines are being rebuilt. Please check back in an hour.';
+    return;
+  }
+  alerts = lite.map(a => ({ ...a, t: Date.parse(a.d) }));
+  stories = tl.stories.map(s => {
+    const ts = s.rows.map(i => alerts[i].t);
+    return { ...s, ts, t0: ts[0], t1: ts[ts.length - 1], n: s.rows.length,
+      hay: `${s.title}\n${s.keywords}\n${s.rows.map(i => alerts[i].h).join('\n')}`.toLowerCase() };
+  });
+  [...new Set(stories.map(s => new Date(s.t0).getFullYear()))].sort().reverse()
+    .forEach(y => $('year').add(new Option(String(y), String(y))));
+
+  ['q', 'year', 'min', 'sort'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : 'change', () => { open.clear(); render(); }));
+  $('v-aligned').onclick = () => setView('aligned');
+  $('v-calendar').onclick = () => setView('calendar');
+  $('more').onclick = () => { visible += PAGE; drawRows(); };
+  $('rows').addEventListener('click', e => {
+    const row = e.target.closest('.tl-row');
+    if (!row || e.target.closest('a')) return;
+    const id = Number(row.dataset.id);
+    open.has(id) ? open.delete(id) : open.add(id);
+    drawRows();
+  });
+  $('rows').addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('tl-row')) { e.preventDefault(); e.target.click(); }
+  });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { drawAxis(); drawRows(); }, 150); });
+  bindTips();
+  render();
+}
+
+function setView(v) {
+  view = v;
+  $('v-aligned').setAttribute('aria-pressed', v === 'aligned');
+  $('v-calendar').setAttribute('aria-pressed', v === 'calendar');
+  drawAxis(); drawRows();
+}
+
+function render() {
+  const terms = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const year = $('year').value, min = Number($('min').value), sort = $('sort').value;
+  shown = stories.filter(s => s.n >= min && (!year || new Date(s.t0).getFullYear() === Number(year)) && terms.every(t => s.hay.includes(t)));
+  const key = { alerts: s => s.n * 1e3 + s.days, days: s => s.days * 1e3 + s.n, peak: s => s.peak24 * 1e3 + s.n, recent: s => s.t0 }[sort];
+  shown.sort((a, b) => key(b) - key(a));
+  visible = PAGE;
+  $('tl-meta').textContent = `${shown.length.toLocaleString()} ${shown.length === 1 ? 'story' : 'stories'} · ${shown.reduce((s, x) => s + x.n, 0).toLocaleString()} alerts`;
+  $('summary').textContent = summarize(shown, min);
+  drawAxis();
+  drawRows();
+}
+
+function summarize(list, min) {
+  if (!list.length) return 'No stories match these filters.';
+  const by = f => list.reduce((a, b) => (f(b) > f(a) ? b : a));
+  const long = by(s => s.days), most = by(s => s.n), peak = by(s => s.peak24);
+  const short = s => `“${s.title.length > 90 ? s.title.slice(0, 88).replace(/\s+\S*$/, '') + '…' : s.title}”`;
+  const span = d => (d < 1 ? `${Math.max(1, Math.round(d * 24))} hours` : `${Math.round(d)} days`);
+  let txt = `${list.length.toLocaleString()} ${list.length === 1 ? 'story' : 'stories'} drew ${min} or more alerts. `;
+  txt += `The biggest had ${most.n} alerts over ${span(most.days)}: ${short(most)}`;
+  if (long !== most) txt += ` The longest-running lasted ${span(long.days)}: ${short(long)}`;
+  if (peak !== most && peak !== long) txt += ` The most intense packed ${peak.peak24} alerts into 24 hours: ${short(peak)}`;
+  return txt;
+}
+
+/* ---------- scales ---------- */
+
+function plotWidth() {
+  const row = $('rows').querySelector('.tl-plot') || $('axis').querySelector('.tl-plot');
+  return row ? row.clientWidth : 600;
+}
+
+function domain() {
+  if (view === 'aligned') {
+    const maxDays = Math.max(1, ...shown.map(s => s.days));
+    return { lo: 0, hi: Math.ceil(maxDays) * DAY };
+  }
+  const year = $('year').value;
+  if (year) return { lo: new Date(Number(year), 0, 1).getTime(), hi: new Date(Number(year) + 1, 0, 1).getTime() };
+  const all = stories.length ? stories : shown;
+  return { lo: Math.min(...all.map(s => s.t0)) - 7 * DAY, hi: Math.max(...all.map(s => s.t1)) + 7 * DAY };
+}
+
+function drawAxis() {
+  $('axis').innerHTML = `<div class="tl-label"></div><div class="tl-plot"></div><div class="tl-meta"></div>`;
+  const W = plotWidth(), { lo, hi } = domain();
+  const x = v => ((v - lo) / (hi - lo)) * W;
+  let ticks = [];
+  if (view === 'aligned') {
+    const span = (hi - lo) / DAY, step = span <= 8 ? 1 : span <= 20 ? 2 : 5;
+    for (let d = 0; d <= span; d += step) ticks.push({ v: d * DAY, label: d === 0 ? 'Day 0' : `${d}` });
+  } else {
+    const d = new Date(lo); d.setDate(1); d.setHours(0, 0, 0, 0);
+    const months = (hi - lo) / (30 * DAY), step = months <= 14 ? 1 : months <= 30 ? 3 : 6;
+    for (; d.getTime() <= hi; d.setMonth(d.getMonth() + 1)) {
+      if (d.getTime() < lo || d.getMonth() % step) continue;
+      ticks.push({ v: d.getTime(), label: d.getMonth() === 0 || step === 1 && ticks.length === 0
+        ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : d.toLocaleDateString('en-US', { month: 'short' }) });
+    }
+  }
+  const minGap = view === 'aligned' ? 40 : 64;
+  let last = -Infinity;
+  ticks = ticks.filter(t => { const px = x(t.v); if (px - last < minGap) return false; last = px; return true; });
+  $('axis').querySelector('.tl-plot').innerHTML = `<svg width="${W}" height="22">${ticks.map(t =>
+    `<line x1="${x(t.v)}" x2="${x(t.v)}" y1="16" y2="22"/><text x="${x(t.v)}" y="12" text-anchor="${x(t.v) < 20 ? 'start' : 'middle'}">${t.label}</text>`).join('')}</svg>`;
+  $('axis').querySelector('.tl-meta').textContent = view === 'aligned' ? 'Days after first alert' : '';
+  return { x, W, ticks };
+}
+
+/* ---------- rows ---------- */
+
+function drawRows() {
+  const list = shown.slice(0, visible);
+  if (!list.length) {
+    $('rows').innerHTML = '<li class="empty">No stories match. Try fewer words, another year or a lower minimum.</li>';
+    $('more').hidden = true;
+    return;
+  }
+  // Render once to measure the plot width, then draw the marks.
+  $('rows').innerHTML = list.map(rowShell).join('');
+  const { x, W, ticks } = drawAxis();
+  $('rows').querySelectorAll('.tl-row').forEach(el => {
+    const s = shown.find(o => o.id === Number(el.dataset.id));
+    el.querySelector('.tl-plot').innerHTML = marks(s, x, W, ticks);
+  });
+  $('more').hidden = visible >= shown.length;
+  $('more').textContent = `Show more (${(shown.length - visible).toLocaleString()} left)`;
+}
+
+function rowShell(s) {
+  const isOpen = open.has(s.id);
+  const when = fmtDate(s.t0, { month: 'short', day: 'numeric', year: 'numeric' });
+  const span = s.days < 1 ? `${Math.max(1, Math.round(s.days * 24))} hr` : `${Math.round(s.days)} ${Math.round(s.days) === 1 ? 'day' : 'days'}`;
+  return `<li class="tl-item${isOpen ? ' open' : ''}">
+    <div class="tl-row" data-id="${s.id}" tabindex="0" role="button" aria-expanded="${isOpen}">
+      <div class="tl-label"><span class="tl-title">${esc(s.title)}</span><span class="tl-sub">${when}${s.keywords ? ` · ${esc(s.keywords)}` : ''}</span></div>
+      <div class="tl-plot"></div>
+      <div class="tl-meta"><strong>${s.n}</strong> alerts<br>${span}</div>
+    </div>
+    ${isOpen ? detail(s) : ''}
+  </li>`;
+}
+
+function marks(s, x, W, ticks) {
+  const off = view === 'aligned' ? s.t0 : 0;
+  const pts = s.ts.map(t => x(t - off));
+  const y = 13;
+  let svg = `<svg width="${W}" height="26" role="img" aria-label="${s.n} alerts over ${s.days.toFixed(1)} days">`;
+  if (view === 'aligned') svg += ticks.map(t => `<line class="g" x1="${x(t.v)}" x2="${x(t.v)}" y1="2" y2="24"/>`).join('');
+  svg += `<line class="span" x1="${pts[0]}" x2="${Math.max(pts[pts.length - 1], pts[0] + 1)}" y1="${y}" y2="${y}"/>`;
+  svg += s.rows.map((r, k) => `<circle cx="${pts[k]}" cy="${y}" r="4.5" data-tip="${esc(tipText(alerts[r], s))}"/>`).join('');
+  return svg + '</svg>';
+}
+
+function tipText(a, s) {
+  const d = dayOf(a.t, s);
+  return `Day ${d} · ${fmtDate(a.t, { month: 'short', day: 'numeric' })}, ${fmtTime(a.t)}: ${a.h}`;
+}
+
+function detail(s) {
+  // Per-day counts, then the alerts in order.
+  const nDays = dayOf(s.t1, s);
+  const counts = new Array(nDays).fill(0);
+  s.ts.forEach(t => counts[dayOf(t, s) - 1]++);
+  const max = Math.max(...counts), bw = Math.min(28, 300 / nDays);
+  const bars = `<svg class="tl-days" width="${bw * nDays}" height="34" role="img" aria-label="Alerts per day">${counts.map((c, i) =>
+    `<rect x="${i * bw + 1}" y="${32 - (c / max) * 30}" width="${bw - 2}" height="${(c / max) * 30}" rx="1.5"><title>Day ${i + 1}: ${c}</title></rect>`).join('')}</svg>`;
+  let lastDay = -1;
+  const items = s.rows.map(r => {
+    const a = alerts[r], d = dayOf(a.t, s);
+    const head = d !== lastDay ? `<span class="tl-day">Day ${d} · ${fmtDate(a.t, { weekday: 'short', month: 'short', day: 'numeric' })}</span>` : '';
+    lastDay = d;
+    const h = a.u ? `<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.h)}</a>` : esc(a.h);
+    return `<li>${head}<span class="tl-when">${fmtTime(a.t)} · ${esc(topicName(a.k))}</span>${h}</li>`;
+  }).join('');
+  return `<div class="tl-detail">
+    <div class="tl-detail-head">${bars}<span>Alerts per day · peak ${s.peak24} in 24 hours ·
+      <a href="./?similar=${encodeURIComponent(s.central)}">Find similar alerts</a></span></div>
+    <ol>${items}</ol></div>`;
+}
+
+function bindTips() {
+  const tip = $('tooltip');
+  $('rows').addEventListener('mouseover', e => {
+    const c = e.target.closest('[data-tip]');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    tip.textContent = c.dataset.tip;
+    tip.style.whiteSpace = 'normal'; tip.style.maxWidth = '320px';
+    tip.style.left = `${Math.min(innerWidth - 170, Math.max(170, r.left + r.width / 2)) + scrollX}px`;
+    tip.style.top = `${r.top + scrollY - 6}px`;
+    tip.style.display = 'block';
+  });
+  $('rows').addEventListener('mouseout', e => { if (e.target.closest('[data-tip]')) tip.style.display = 'none'; });
+}
+
+init().catch(err => { console.error(err); $('summary').textContent = 'The timelines could not be loaded.'; });
+</script>
+</body>
+</html>

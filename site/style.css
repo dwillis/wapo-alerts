@@ -265,3 +265,50 @@ section.block { border-top: 1px solid var(--rule); margin-top: 28px; padding-top
 .spark-area polygon { fill: var(--bar); opacity: 0.18; }
 .spark-area polyline { fill: none; stroke: var(--bar); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .spark-area .grid { stroke: var(--grid); vector-effect: non-scaling-stroke; }
+
+/* Story timelines */
+.tabs { overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+.tl-controls input[type="search"] {
+  font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 6px 10px; width: 230px;
+}
+.tl-controls input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+.tl-axis, .tl-row { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr) 84px; gap: 16px; align-items: center; }
+.tl-axis { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--rule); padding: 8px 0 2px; margin-top: 8px; }
+.tl-axis svg, .tl-plot svg { display: block; overflow: visible; }
+.tl-axis text { fill: var(--ink-3); font: 11px var(--sans); }
+.tl-axis line { stroke: var(--ink-3); }
+.tl-axis .tl-meta { font-size: 0.6875rem; color: var(--ink-3); line-height: 1.2; }
+.tl-rows { list-style: none; margin: 0; padding: 0; }
+.tl-item { border-bottom: 1px solid var(--rule); }
+.tl-row { padding: 8px 0; cursor: pointer; }
+.tl-row:hover, .tl-item.open > .tl-row { background: var(--hover); }
+.tl-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tl-label { min-width: 0; }
+.tl-title { display: block; font: 700 0.9375rem/1.3 var(--serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-item.open .tl-title { white-space: normal; }
+.tl-sub { display: block; font-size: 0.75rem; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-plot { min-width: 0; }
+.tl-plot .g { stroke: var(--grid); }
+.tl-plot .span { stroke: var(--ink-3); stroke-width: 1.5; }
+.tl-plot circle { fill: var(--bar); stroke: var(--bg); stroke-width: 1.5; }
+.tl-plot circle:hover { fill: var(--accent); stroke: var(--ink); }
+.tl-meta { font-size: 0.75rem; color: var(--ink-3); text-align: right; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.tl-meta strong { color: var(--ink); font-size: 0.875rem; }
+.tl-detail { padding: 4px 0 16px; }
+.tl-detail-head { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; font-size: 0.75rem; color: var(--ink-3); margin: 8px 0 4px; }
+.tl-detail-head a { color: var(--accent); }
+.tl-days rect { fill: var(--bar); }
+.tl-detail ol { list-style: none; margin: 0; padding: 0; max-width: 80ch; }
+.tl-detail li { padding: 6px 0; font-size: 0.9375rem; line-height: 1.35; }
+.tl-detail li a { font-family: var(--serif); text-decoration: none; }
+.tl-detail li a:hover { text-decoration: underline; }
+.tl-day { display: block; font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); margin: 8px 0 2px; }
+.tl-when { display: block; font-size: 0.75rem; color: var(--ink-3); }
+.tl .empty { color: var(--ink-3); padding: 32px 0; text-align: center; }
+@media (max-width: 720px) {
+  .tl-row { grid-template-columns: minmax(0, 1fr) 64px; row-gap: 4px; }
+  .tl-row .tl-label { grid-column: 1 / -1; }
+  .tl-axis { grid-template-columns: minmax(0, 1fr) 64px; }
+  .tl-axis .tl-label { display: none; }
+}
