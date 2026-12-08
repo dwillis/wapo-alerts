@@ -1,540 +1,603 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📬 Post Ping Dashboard</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Alerts — an archive of Washington Post push notifications</title>
+<meta name="description" content="A searchable archive of Washington Post push alerts, with semantic search.">
+<link rel="alternate" type="application/rss+xml" title="Latest Washington Post alerts" href="latest.rss">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #191919;
+    --ink-2: #555555;
+    --ink-3: #767676;
+    --rule: #e2e2e2;
+    --rule-strong: #191919;
+    --field: #f6f6f4;
+    --accent: #1f5fbf;
+    --bar: #257de0;
+    --grid: #e7e7e7;
+    --hover: #f6f6f4;
+    --serif: Georgia, "Times New Roman", Times, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #191919;
+      --ink: #efefef;
+      --ink-2: #b9b9b9;
+      --ink-3: #9c9c9c;
+      --rule: #333333;
+      --rule-strong: #efefef;
+      --field: #222222;
+      --accent: #7fb0f5;
+      --bar: #338ced;
+      --grid: #303030;
+      --hover: #222222;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 var(--sans);
+  }
+  a { color: inherit; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
 
-        body {
-            font-family: 'Comic Sans MS', 'Trebuchet MS', cursive, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #333;
-            padding: 20px;
-            min-height: 100vh;
-        }
+  /* Masthead */
+  header.masthead { border-bottom: 1px solid var(--rule-strong); padding: 28px 0 16px; }
+  .masthead .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .masthead h1 { font: 700 2rem/1.1 var(--serif); margin: 0; letter-spacing: -0.01em; }
+  .masthead nav { display: flex; gap: 16px; font-size: 0.875rem; }
+  .masthead nav a { color: var(--ink-2); text-decoration: none; }
+  .masthead nav a:hover { color: var(--ink); text-decoration: underline; }
+  .masthead .dek { margin: 8px 0 0; color: var(--ink-2); font-size: 0.9375rem; max-width: 60ch; }
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+  /* Search */
+  .search { padding: 24px 0 8px; }
+  .search-box { position: relative; }
+  .search-box input {
+    width: 100%;
+    font: 1.125rem/1.4 var(--sans);
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 12px 40px 12px 14px;
+  }
+  .search-box input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .search-box .clear {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    border: 0; background: none; color: var(--ink-3); font-size: 1.25rem; line-height: 1;
+    cursor: pointer; padding: 6px; display: none;
+  }
+  .search-box.has-value .clear { display: block; }
+  .search-box input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-            animation: bounce 1s ease-in-out;
-        }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 12px; font-size: 0.875rem; }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .seg button {
+    font: inherit; color: var(--ink-2); background: transparent; border: 0;
+    padding: 6px 12px; cursor: pointer;
+  }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .seg button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .filters label { color: var(--ink-3); display: inline-flex; gap: 6px; align-items: center; }
+  .filters select {
+    font: inherit; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px;
+  }
+  .hint { color: var(--ink-3); font-size: 0.8125rem; margin: 10px 0 0; }
+  .hint:empty { margin: 0; }
+  .hint.busy::before {
+    content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px;
+    border: 2px solid var(--rule); border-top-color: var(--accent); border-radius: 50%;
+    animation: spin 0.8s linear infinite; vertical-align: -1px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .hint.busy::before { animation: none; } }
 
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+    background: var(--field); border: 1px solid var(--rule); border-radius: 999px;
+    padding: 4px 6px 4px 12px; font-size: 0.8125rem; margin-top: 12px;
+  }
+  .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip button { border: 0; background: none; color: var(--ink-3); cursor: pointer; font-size: 1rem; line-height: 1; padding: 2px 6px; }
 
-        h1 {
-            font-size: 4em;
-            color: #fff;
-            text-shadow: 4px 4px 8px rgba(0,0,0,0.3);
-            margin-bottom: 10px;
-            display: inline-block;
-        }
+  /* Chart */
+  section.trend { border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 16px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .section-head h2 { font: 600 0.75rem/1.2 var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin: 0; }
+  .section-head .meta { font-size: 0.8125rem; color: var(--ink-3); }
+  .chart { position: relative; margin-top: 12px; }
+  .chart svg { display: block; width: 100%; height: 140px; overflow: visible; }
+  .chart .axis text { fill: var(--ink-3); font: 11px var(--sans); }
+  .chart .grid line { stroke: var(--grid); stroke-width: 1; }
+  .chart .bar { fill: var(--bar); }
+  .chart .hit { fill: transparent; cursor: default; }
+  .chart .hit:hover + .bar, .chart .bar.active { fill: var(--accent); }
+  .tooltip {
+    position: absolute; pointer-events: none; background: var(--ink); color: var(--bg);
+    font-size: 0.75rem; padding: 4px 8px; border-radius: 4px; white-space: nowrap;
+    transform: translate(-50%, -100%); display: none;
+  }
+  details.table-view { margin-top: 8px; font-size: 0.8125rem; color: var(--ink-3); }
+  details.table-view summary { cursor: pointer; }
+  details.table-view table { border-collapse: collapse; margin-top: 8px; }
+  details.table-view td, details.table-view th { padding: 2px 16px 2px 0; text-align: left; font-variant-numeric: tabular-nums; }
+  details.table-view .scroll { max-height: 220px; overflow: auto; }
 
-        .ping {
-            display: inline-block;
-            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-        }
+  /* Results */
+  section.results { border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 16px; }
+  ol.alerts { list-style: none; margin: 0; padding: 0; }
+  ol.alerts li { border-bottom: 1px solid var(--rule); padding: 16px 0; }
+  .kicker { font-size: 0.75rem; color: var(--ink-3); display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+  .kicker .topic { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .kicker .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .headline { font: 700 1.1875rem/1.3 var(--serif); margin: 4px 0 0; }
+  .headline a { text-decoration: none; }
+  .headline a:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .summary { margin: 6px 0 0; color: var(--ink-2); font-size: 0.9375rem; }
+  .actions { margin-top: 8px; }
+  .link-btn {
+    font: inherit; font-size: 0.8125rem; color: var(--ink-3); background: none; border: 0;
+    padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+  }
+  .link-btn:hover { color: var(--accent); }
+  mark { background: rgba(255, 213, 79, 0.45); color: inherit; padding: 0 1px; }
+  @media (prefers-color-scheme: dark) { mark { background: rgba(255, 213, 79, 0.28); } }
+  .more { display: block; margin: 20px auto 0; font: inherit; font-size: 0.875rem; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 18px; cursor: pointer; }
+  .more:hover { background: var(--hover); }
+  .more[hidden] { display: none; }
+  .empty { color: var(--ink-3); padding: 32px 0; text-align: center; }
 
-        @keyframes ping {
-            75%, 100% {
-                transform: scale(1.1);
-                opacity: 0;
-            }
-        }
+  footer { border-top: 1px solid var(--rule); margin: 40px 0 0; padding: 16px 0 40px; font-size: 0.8125rem; color: var(--ink-3); }
 
-        .subtitle {
-            color: #fff;
-            font-size: 1.2em;
-            opacity: 0.9;
-        }
-
-        .controls {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            margin-bottom: 30px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .filter-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        label {
-            font-weight: bold;
-            margin-bottom: 8px;
-            color: #667eea;
-            font-size: 1.1em;
-        }
-
-        input[type="text"], select {
-            padding: 12px;
-            border: 3px solid #667eea;
-            border-radius: 15px;
-            font-size: 1em;
-            font-family: inherit;
-            transition: all 0.3s;
-        }
-
-        input[type="text"]:focus, select:focus {
-            outline: none;
-            border-color: #764ba2;
-            transform: scale(1.02);
-            box-shadow: 0 0 15px rgba(118, 75, 162, 0.3);
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 20px;
-            border-radius: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            text-align: center;
-            transition: transform 0.3s;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px) rotate(1deg);
-        }
-
-        .stat-number {
-            font-size: 2.5em;
-            font-weight: bold;
-            color: #667eea;
-            margin-bottom: 5px;
-        }
-
-        .stat-label {
-            color: #666;
-            font-size: 0.9em;
-        }
-
-        .chart-container {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            margin-bottom: 30px;
-            height: 400px;
-        }
-
-        .alerts-container {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .alert-item {
-            padding: 20px;
-            border-left: 5px solid #667eea;
-            background: linear-gradient(to right, #f8f9ff, white);
-            margin-bottom: 15px;
-            border-radius: 10px;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .alert-item:hover {
-            transform: translateX(5px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
-        }
-
-        .alert-title {
-            font-size: 1.2em;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 8px;
-        }
-
-        .alert-meta {
-            display: flex;
-            gap: 15px;
-            font-size: 0.9em;
-            color: #666;
-            margin-bottom: 10px;
-        }
-
-        .alert-topic {
-            background: #667eea;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 15px;
-            font-size: 0.85em;
-        }
-
-        .alert-time {
-            font-style: italic;
-        }
-
-        .alert-text {
-            color: #555;
-            line-height: 1.6;
-        }
-
-        .no-results {
-            text-align: center;
-            padding: 40px;
-            color: #999;
-            font-size: 1.2em;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 60px;
-            font-size: 1.5em;
-            color: white;
-        }
-
-        .emoji {
-            font-size: 1.5em;
-            display: inline-block;
-            animation: spin 2s linear infinite;
-        }
-
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
-
-        @media (max-width: 768px) {
-            .controls {
-                grid-template-columns: 1fr;
-            }
-
-            h1 {
-                font-size: 2.5em;
-            }
-        }
-    </style>
+  @media (max-width: 560px) {
+    .masthead h1 { font-size: 1.625rem; }
+    .headline { font-size: 1.0625rem; }
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>📬 Post Ping</h1>
-            <div class="subtitle">✨ Your Washington Post alerts dashboard ✨</div>
-        </header>
-
-        <div class="stats">
-            <div class="stat-card">
-                <div class="stat-number" id="total-alerts">-</div>
-                <div class="stat-label">Total Alerts</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" id="last-24h">-</div>
-                <div class="stat-label">Last 24 Hours</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" id="filtered-count">-</div>
-                <div class="stat-label">Showing</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" id="topic-count">-</div>
-                <div class="stat-label">Topics</div>
-            </div>
-        </div>
-
-        <div class="controls">
-            <div class="filter-group">
-                <label for="search-title">🔍 Search by Title</label>
-                <input type="text" id="search-title" placeholder="Type to search alerts...">
-            </div>
-            <div class="filter-group">
-                <label for="filter-topic">🏷️ Filter by Topic</label>
-                <select id="filter-topic">
-                    <option value="">All Topics</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="chart-container">
-            <canvas id="alertsChart"></canvas>
-        </div>
-
-        <div class="alerts-container">
-            <h2 style="margin-bottom: 20px; color: #667eea;">📋 Recent Alerts</h2>
-            <div id="alerts-list" class="loading">
-                <span class="emoji">⏳</span> Loading alerts...
-            </div>
-        </div>
+<div class="wrap">
+  <header class="masthead">
+    <div class="top">
+      <h1>Post Alerts</h1>
+      <nav aria-label="Data">
+        <a href="latest.rss">RSS</a>
+        <a href="https://github.com/dwillis/wapo-alerts/blob/main/alerts.csv">CSV</a>
+        <a href="https://github.com/dwillis/wapo-alerts">GitHub</a>
+      </nav>
     </div>
+    <p class="dek" id="dek">An unofficial archive of push notifications sent by The Washington Post.</p>
+  </header>
 
-    <script>
-        let allAlerts = [];
-        let filteredAlerts = [];
-        let chart = null;
+  <section class="search" aria-label="Search alerts">
+    <div class="search-box" id="search-box">
+      <label for="q" class="sr-only">Search alerts</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search alerts">
+      <button class="clear" id="clear" type="button" aria-label="Clear search">×</button>
+    </div>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Search mode">
+        <button type="button" id="mode-semantic" aria-pressed="true" title="Find alerts about the same idea, even with different words">Semantic</button>
+        <button type="button" id="mode-keyword" aria-pressed="false" title="Match the exact words you type">Keyword</button>
+      </div>
+      <label>Topic <select id="topic"><option value="">All</option></select></label>
+      <label>Period
+        <select id="range">
+          <option value="">All time</option>
+          <option value="7">Past 7 days</option>
+          <option value="30">Past 30 days</option>
+          <option value="90">Past 90 days</option>
+          <option value="365">Past year</option>
+        </select>
+      </label>
+    </div>
+    <div id="similar-chip"></div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </section>
 
-        // Load alerts data
-        async function loadAlerts() {
-            try {
-                const response = await fetch('alerts.json');
-                const data = await response.json();
+  <section class="trend" aria-labelledby="trend-title">
+    <div class="section-head">
+      <h2 id="trend-title">Alerts per week</h2>
+      <span class="meta" id="trend-meta"></span>
+    </div>
+    <div class="chart" id="chart"></div>
+    <details class="table-view"><summary>View as table</summary><div class="scroll" id="chart-table"></div></details>
+  </section>
 
-                // Process alerts
-                allAlerts = data.map(alert => {
-                    const custom = alert.notification?.ios?.extra?.custom || {};
-                    return {
-                        id: alert.airshipId,
-                        title: alert.notification?.ios?.alert?.title || 'No Title',
-                        body: alert.notification?.ios?.alert?.body || '',
-                        text: custom.text || '',
-                        topic: custom.targetTopic || 'unknown',
-                        datetime: custom.datetime ? new Date(custom.datetime) : null,
-                        url: custom.contentURL || ''
-                    };
-                }).filter(alert => alert.datetime); // Filter out alerts without dates
+  <section class="results" aria-labelledby="results-title">
+    <div class="section-head">
+      <h2 id="results-title">Latest alerts</h2>
+      <span class="meta" id="results-meta"></span>
+    </div>
+    <ol class="alerts" id="alerts"></ol>
+    <button class="more" id="more" type="button" hidden>Show more</button>
+  </section>
 
-                // Sort by date descending
-                allAlerts.sort((a, b) => b.datetime - a.datetime);
+  <footer>
+    Collected hourly from the Post’s alerts feed by <a href="https://github.com/dwillis/wapo-alerts">dwillis/wapo-alerts</a>.
+    Not affiliated with The Washington Post. Semantic search runs in your browser using
+    <a href="https://huggingface.co/BAAI/bge-small-en-v1.5">bge-small-en-v1.5</a>; the model (about 34 MB) downloads on first use.
+  </footer>
+</div>
 
-                initializeDashboard();
-            } catch (error) {
-                document.getElementById('alerts-list').innerHTML =
-                    '<div class="no-results">😢 Failed to load alerts. Please try again later.</div>';
-                console.error('Error loading alerts:', error);
-            }
-        }
+<div class="tooltip" id="tooltip" role="presentation"></div>
 
-        function initializeDashboard() {
-            populateTopicFilter();
-            updateStats();
-            createChart();
-            filterAlerts();
+<script type="module">
+const TRANSFORMERS_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+const QUERY_PREFIX = 'Represent this sentence for searching relevant passages: ';
+const PAGE_SIZE = 40;
+const SEMANTIC_LIMIT = 300;      // most results a semantic query returns
+const SEMANTIC_MIN_SCORE = 0.45; // below this, matches are rarely related
 
-            // Set up event listeners
-            document.getElementById('search-title').addEventListener('input', filterAlerts);
-            document.getElementById('filter-topic').addEventListener('change', filterAlerts);
-        }
+const TOPIC_NAMES = {
+  'breaking-news': 'Breaking news', editors_picks: 'Editors’ picks', news_quiz: 'News quiz',
+  the7_briefs: 'The 7', us: 'U.S.', special_report: 'Special report', whats_new: 'What’s new',
+};
+const topicName = k => TOPIC_NAMES[k] || (k ? k.replace(/[_-]/g, ' ').replace(/^\w/, c => c.toUpperCase()) : 'Other');
 
-        function populateTopicFilter() {
-            const topics = [...new Set(allAlerts.map(a => a.topic))].sort();
-            const select = document.getElementById('filter-topic');
+const $ = id => document.getElementById(id);
+const state = {
+  alerts: [],          // newest first
+  index: new Map(),    // id -> row
+  meta: null,
+  vectors: null,       // Int8Array, rows * dim
+  extractor: null,
+  mode: 'semantic',
+  similarTo: null,     // alert id
+  results: [],         // [{a, score}]
+  shown: 0,
+  queryToken: 0,
+};
 
-            topics.forEach(topic => {
-                const option = document.createElement('option');
-                option.value = topic;
-                option.textContent = topic.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-                select.appendChild(option);
-            });
+/* ---------- loading ---------- */
 
-            document.getElementById('topic-count').textContent = topics.length;
-        }
+async function init() {
+  setHint('Loading alerts…', true);
+  const [alerts, meta] = await Promise.all([
+    fetch('alerts-lite.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('search-meta.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
+  ]);
+  alerts.forEach((a, i) => { a.t = new Date(a.d); a.row = i; state.index.set(a.id, a); });
+  state.alerts = alerts;
+  state.meta = meta && meta.count === alerts.length ? meta : null;
 
-        function updateStats() {
-            const now = new Date();
-            const twentyFourHoursAgo = new Date(now - 24 * 60 * 60 * 1000);
-            const last24h = allAlerts.filter(a => a.datetime >= twentyFourHoursAgo);
+  const first = alerts[alerts.length - 1]?.t;
+  const fmt = d => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  $('dek').textContent = `An unofficial archive of ${alerts.length.toLocaleString()} push notifications sent by The Washington Post since ${fmt(first)}. Updated hourly.`;
 
-            document.getElementById('total-alerts').textContent = allAlerts.length.toLocaleString();
-            document.getElementById('last-24h').textContent = last24h.length;
-        }
+  const counts = {};
+  alerts.forEach(a => { counts[a.k] = (counts[a.k] || 0) + 1; });
+  Object.keys(counts).sort((a, b) => counts[b] - counts[a]).forEach(k => {
+    $('topic').add(new Option(`${topicName(k)} (${counts[k].toLocaleString()})`, k));
+  });
 
-        function filterAlerts() {
-            const searchText = document.getElementById('search-title').value.toLowerCase();
-            const selectedTopic = document.getElementById('filter-topic').value;
+  if (!state.meta) {
+    $('mode-semantic').disabled = true;
+    $('mode-semantic').title = 'The semantic index has not been built yet';
+    state.mode = 'keyword';
+  }
+  readUrl();
+  bind();
+  syncControls();
+  setHint('');
+  run();
+}
 
-            filteredAlerts = allAlerts.filter(alert => {
-                const matchesSearch = !searchText ||
-                    alert.title.toLowerCase().includes(searchText) ||
-                    alert.body.toLowerCase().includes(searchText) ||
-                    alert.text.toLowerCase().includes(searchText);
+async function loadVectors() {
+  if (state.vectors) return state.vectors;
+  setHint('Loading search index…', true);
+  const buf = await fetch('embeddings.bin').then(r => { if (!r.ok) throw new Error('index'); return r.arrayBuffer(); });
+  const v = new Int8Array(buf);
+  if (v.length !== state.meta.count * state.meta.dim) throw new Error('index size mismatch');
+  state.vectors = v;
+  return v;
+}
 
-                const matchesTopic = !selectedTopic || alert.topic === selectedTopic;
+async function loadModel() {
+  if (state.extractor) return state.extractor;
+  setHint('Loading the search model (about 34 MB, only the first time)…', true);
+  const { pipeline } = await import(TRANSFORMERS_URL);
+  state.extractor = await pipeline('feature-extraction', state.meta.model, { dtype: 'q8' });
+  return state.extractor;
+}
 
-                return matchesSearch && matchesTopic;
-            });
+/* ---------- searching ---------- */
 
-            document.getElementById('filtered-count').textContent = filteredAlerts.length;
-            displayAlerts();
-            updateChart();
-        }
+function passesFilters(a, topic, since) {
+  return (!topic || a.k === topic) && (!since || a.t >= since);
+}
 
-        function displayAlerts() {
-            const container = document.getElementById('alerts-list');
+function currentFilters() {
+  const days = Number($('range').value);
+  return { topic: $('topic').value, since: days ? new Date(Date.now() - days * 864e5) : null };
+}
 
-            if (filteredAlerts.length === 0) {
-                container.innerHTML = '<div class="no-results">🔍 No alerts found matching your filters.</div>';
-                return;
-            }
+function rankByVector(q, { topic, since }, excludeId, terms) {
+  const vec = state.vectors, dim = state.meta.dim, scale = state.meta.scale || 127;
+  const out = [];
+  for (const a of state.alerts) {
+    if (a.id === excludeId || !passesFilters(a, topic, since)) continue;
+    const off = a.row * dim;
+    let s = 0;
+    for (let j = 0; j < dim; j++) s += q[j] * vec[off + j];
+    s /= scale;
+    // Nudge literal matches up, so names and exact phrases are not outranked by near-synonyms.
+    if (terms && terms.length && terms.every(t => a._hay.includes(t))) s += 0.05;
+    if (s >= SEMANTIC_MIN_SCORE) out.push({ a, score: s });
+  }
+  out.sort((x, y) => y.score - x.score);
+  return out.slice(0, SEMANTIC_LIMIT);
+}
 
-            // Show first 50 alerts
-            const alertsToShow = filteredAlerts.slice(0, 50);
+function terms(q) {
+  return q.toLowerCase().split(/\s+/).filter(Boolean);
+}
 
-            container.innerHTML = alertsToShow.map(alert => `
-                <div class="alert-item" onclick="window.open('${alert.url}', '_blank')">
-                    <div class="alert-title">${escapeHtml(alert.title)}</div>
-                    <div class="alert-meta">
-                        <span class="alert-topic">${escapeHtml(alert.topic.replace(/_/g, ' '))}</span>
-                        <span class="alert-time">${formatDate(alert.datetime)}</span>
-                    </div>
-                    <div class="alert-text">${escapeHtml(alert.body)}</div>
-                    ${alert.text ? `<div class="alert-text" style="margin-top: 10px; font-style: italic;">${escapeHtml(alert.text)}</div>` : ''}
-                </div>
-            `).join('');
-        }
+function haystack(a) {
+  return a._hay || (a._hay = `${a.h}\n${a.s}\n${a.l}`.toLowerCase());
+}
 
-        function createChart(topic = '') {
-            const container = document.querySelector('.chart-container');
+async function run() {
+  const token = ++state.queryToken;
+  const q = $('q').value.trim();
+  const filters = currentFilters();
+  writeUrl();
+  $('search-box').classList.toggle('has-value', !!q);
 
-            // Calculate 30 days ago from today
-            const now = new Date();
-            const thirtyDaysAgo = new Date(now);
-            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+  try {
+    if (state.similarTo) {
+      const src = state.index.get(state.similarTo);
+      await loadVectors();
+      if (token !== state.queryToken) return;
+      const dim = state.meta.dim, off = src.row * dim, scale = state.meta.scale || 127;
+      const qv = new Float32Array(dim);
+      for (let j = 0; j < dim; j++) qv[j] = state.vectors[off + j] / scale;
+      state.results = rankByVector(qv, filters, src.id);
+      renderResults(`Alerts similar to this one`, true);
+      setHint('');
+    } else if (q && state.mode === 'semantic') {
+      const [extractor] = await Promise.all([loadModel(), loadVectors()]);
+      if (token !== state.queryToken) return;
+      setHint('Searching…', true);
+      const out = await extractor(QUERY_PREFIX + q, { pooling: 'cls', normalize: true });
+      if (token !== state.queryToken) return;
+      state.alerts.forEach(haystack);
+      state.results = rankByVector(out.data, filters, null, terms(q));
+      renderResults('Closest matches', true);
+      setHint(state.results.length ? 'Ranked by closeness in meaning. Switch to Keyword for exact words only.' : '');
+    } else {
+      const ts = terms(q);
+      state.results = state.alerts
+        .filter(a => passesFilters(a, filters.topic, filters.since) && (!ts.length || ts.every(t => haystack(a).includes(t))))
+        .map(a => ({ a, score: null }));
+      renderResults(q ? 'Matching alerts' : 'Latest alerts', false);
+      setHint('');
+    }
+  } catch (err) {
+    console.error(err);
+    if (token !== state.queryToken) return;
+    setHint('Semantic search could not load. Showing keyword matches instead.');
+    state.mode = 'keyword';
+    syncControls();
+    return run();
+  }
+}
 
-            // Filter alerts by topic (if specified) and date range
-            let chartAlerts = allAlerts.filter(alert => {
-                const matchesTopic = !topic || alert.topic === topic;
-                const isInRange = alert.datetime >= thirtyDaysAgo;
-                return matchesTopic && isInRange;
-            });
+/* ---------- rendering ---------- */
 
-            // Check if there are any alerts in the past 30 days
-            if (chartAlerts.length === 0) {
-                container.innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 1.3em; color: #999;">No alerts in the past 30 days</div>';
-                chart = null;
-                return;
-            }
+function renderResults(title, ranked) {
+  $('results-title').textContent = title;
+  const n = state.results.length;
+  $('results-meta').textContent = n === 0 ? '' : ranked
+    ? `${n.toLocaleString()} ${n === 1 ? 'match' : 'matches'}`
+    : `${n.toLocaleString()} ${n === 1 ? 'alert' : 'alerts'}`;
+  $('alerts').innerHTML = '';
+  state.shown = 0;
+  if (!n) {
+    $('alerts').innerHTML = '<li class="empty">No alerts match. Try a broader search, another topic or a longer period.</li>';
+  }
+  showMore();
+  renderChart(state.results.map(r => r.a));
+}
 
-            // Ensure canvas element exists (restore it if it was replaced with message)
-            let canvasElement = document.getElementById('alertsChart');
-            if (!canvasElement || canvasElement.tagName !== 'CANVAS') {
-                container.innerHTML = '<canvas id="alertsChart"></canvas>';
-                canvasElement = document.getElementById('alertsChart');
-            }
+function showMore() {
+  const slice = state.results.slice(state.shown, state.shown + PAGE_SIZE);
+  const ts = state.mode === 'keyword' && !state.similarTo ? terms($('q').value) : [];
+  $('alerts').insertAdjacentHTML('beforeend', slice.map(r => alertHtml(r, ts)).join(''));
+  state.shown += slice.length;
+  $('more').hidden = state.shown >= state.results.length;
+  $('more').textContent = `Show more (${(state.results.length - state.shown).toLocaleString()} left)`;
+}
 
-            // Group alerts by day
-            const alertsByDay = {};
-            chartAlerts.forEach(alert => {
-                const day = alert.datetime.toISOString().split('T')[0];
-                alertsByDay[day] = (alertsByDay[day] || 0) + 1;
-            });
+function alertHtml({ a, score }, ts) {
+  const when = a.t.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const label = a.l && a.l !== topicName(a.k) && !/alert$/i.test(a.l) ? ` · ${esc(a.l)}` : '';
+  const head = a.u ? `<a href="${esc(a.u)}" target="_blank" rel="noopener">${hl(a.h, ts)}</a>` : hl(a.h, ts);
+  return `<li>
+    <div class="kicker"><span class="topic">${esc(topicName(a.k))}</span><time datetime="${a.d}">${when}${label}</time>${
+      score != null ? `<span class="score" title="Similarity, 0–100">${Math.round(Math.min(score, 1) * 100)}</span>` : ''}</div>
+    <h3 class="headline">${head}</h3>
+    ${a.s && a.s !== a.h ? `<p class="summary">${hl(a.s, ts)}</p>` : ''}
+    ${state.meta ? `<div class="actions"><button type="button" class="link-btn" data-similar="${a.id}">Similar alerts</button></div>` : ''}
+  </li>`;
+}
 
-            // Get all days and sort them
-            const days = Object.keys(alertsByDay).sort();
-            const counts = days.map(day => alertsByDay[day]);
+function renderChart(items) {
+  const filters = currentFilters();
+  const now = new Date();
+  let start = filters.since || (state.alerts.length ? state.alerts[state.alerts.length - 1].t : now);
+  const days = (now - start) / 864e5;
+  const unit = days <= 120 ? 'day' : 'week';
+  $('trend-title').textContent = `Alerts per ${unit}`;
 
-            const topicLabel = topic ? topic.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : 'All Topics';
+  const startOf = d => {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (unit === 'week') x.setDate(x.getDate() - x.getDay());
+    return x;
+  };
+  const step = d => { const x = new Date(d); x.setDate(x.getDate() + (unit === 'week' ? 7 : 1)); return x; };
+  const bins = [];
+  const pos = new Map();
+  for (let d = startOf(start); d <= now; d = step(d)) { pos.set(+d, bins.length); bins.push({ d, n: 0 }); }
+  items.forEach(a => { const i = pos.get(+startOf(a.t)); if (i != null) bins[i].n++; });
 
-            chart = new Chart(canvasElement.getContext('2d'), {
-                type: 'line',
-                data: {
-                    labels: days.map(d => new Date(d).toLocaleDateString()),
-                    datasets: [{
-                        label: `Alerts Per Day - ${topicLabel}`,
-                        data: counts,
-                        borderColor: '#667eea',
-                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
-                        borderWidth: 3,
-                        tension: 0.4,
-                        fill: true,
-                        pointRadius: 5,
-                        pointHoverRadius: 8,
-                        pointBackgroundColor: '#667eea',
-                        pointBorderColor: '#fff',
-                        pointBorderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: true,
-                            labels: {
-                                font: {
-                                    size: 14,
-                                    family: "'Comic Sans MS', 'Trebuchet MS', cursive"
-                                }
-                            }
-                        },
-                        title: {
-                            display: true,
-                            text: '📊 Alert Trend (Last 30 Days)',
-                            font: {
-                                size: 18,
-                                family: "'Comic Sans MS', 'Trebuchet MS', cursive"
-                            },
-                            color: '#667eea'
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                font: {
-                                    family: "'Comic Sans MS', 'Trebuchet MS', cursive"
-                                }
-                            }
-                        },
-                        x: {
-                            ticks: {
-                                font: {
-                                    family: "'Comic Sans MS', 'Trebuchet MS', cursive"
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
+  const max = Math.max(1, ...bins.map(b => b.n));
+  const nice = niceMax(max);
+  const W = $('chart').clientWidth || 800, H = 140, padL = 32, padB = 20, padT = 6;
+  const iw = W - padL, ih = H - padB - padT;
+  const bw = iw / bins.length;
+  const gap = bw > 4 ? 2 : bw > 2 ? 1 : 0;
+  const ticks = [0, nice / 2, nice];
+  const y = v => padT + ih - (v / nice) * ih;
+  const fmtD = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: unit === 'week' ? 'numeric' : undefined });
 
-        function updateChart() {
-            // Destroy existing chart if it exists
-            if (chart) {
-                chart.destroy();
-                chart = null;
-            }
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart of alerts per ${unit}; peak ${max} in one ${unit}.">`;
+  svg += `<g class="grid">${ticks.map(t => `<line x1="${padL}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/>`).join('')}</g>`;
+  svg += `<g class="axis">${ticks.map(t => `<text x="${padL - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join('')}`;
+  const labelEvery = Math.max(1, Math.ceil(bins.length / 6));
+  bins.forEach((b, i) => {
+    if (i % labelEvery === 0) {
+      const lbl = b.d.toLocaleDateString('en-US', unit === 'week' ? { month: 'short', year: '2-digit' } : { month: 'short', day: 'numeric' });
+      svg += `<text x="${padL + i * bw}" y="${H - 4}">${lbl}</text>`;
+    }
+  });
+  svg += '</g><g>';
+  bins.forEach((b, i) => {
+    const x = padL + i * bw + gap / 2, w = Math.max(0.5, bw - gap);
+    const h = (b.n / nice) * ih, r = Math.min(2, w / 2, h);
+    svg += `<rect class="hit" data-i="${i}" x="${padL + i * bw}" y="${padT}" width="${bw}" height="${ih}"/>`;
+    svg += b.n ? `<path class="bar" d="${roundTop(x, y(0), w, h, r)}"/>` : '<path class="bar" d=""/>';
+  });
+  svg += '</g></svg>';
+  $('chart').innerHTML = svg;
 
-            // Get selected topic
-            const selectedTopic = document.getElementById('filter-topic').value;
+  const total = items.length;
+  $('trend-meta').textContent = `${total.toLocaleString()} ${total === 1 ? 'alert' : 'alerts'}`;
 
-            // Create new chart with topic filter
-            createChart(selectedTopic);
-        }
+  const tip = $('tooltip');
+  $('chart').querySelectorAll('.hit').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      const b = bins[+el.dataset.i];
+      const r = el.getBoundingClientRect();
+      tip.textContent = `${unit === 'week' ? 'Week of ' : ''}${fmtD(b.d)}: ${b.n} ${b.n === 1 ? 'alert' : 'alerts'}`;
+      tip.style.left = `${r.left + r.width / 2 + scrollX}px`;
+      tip.style.top = `${r.top + scrollY + ih * (1 - b.n / nice) - 6}px`;
+      tip.style.display = 'block';
+    });
+    el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
 
-        function formatDate(date) {
-            const now = new Date();
-            const diff = now - date;
-            const hours = Math.floor(diff / (1000 * 60 * 60));
+  $('chart-table').innerHTML = `<table><thead><tr><th>${unit === 'week' ? 'Week of' : 'Day'}</th><th>Alerts</th></tr></thead><tbody>${
+    bins.slice().reverse().map(b => `<tr><td>${fmtD(b.d)}</td><td>${b.n}</td></tr>`).join('')}</tbody></table>`;
+}
 
-            if (hours < 1) return 'Just now';
-            if (hours < 24) return `${hours}h ago`;
-            if (hours < 48) return 'Yesterday';
+function roundTop(x, base, w, h, r) {
+  const top = base - h;
+  return `M${x},${base}V${top + r}Q${x},${top} ${x + r},${top}H${x + w - r}Q${x + w},${top} ${x + w},${top + r}V${base}Z`;
+}
 
-            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
-        }
+function niceMax(v) {
+  const p = 10 ** Math.floor(Math.log10(v));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return Math.max(2, m * p);
+  return v;
+}
 
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 
-        // Initialize
-        loadAlerts();
-    </script>
+function hl(text, ts) {
+  let html = esc(text);
+  if (!ts || !ts.length) return html;
+  const re = new RegExp(`(${ts.map(t => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+  return html.replace(re, '<mark>$1</mark>');
+}
+
+function setHint(text, busy = false) {
+  $('hint').textContent = text;
+  $('hint').classList.toggle('busy', busy);
+}
+
+/* ---------- controls & URL ---------- */
+
+function syncControls() {
+  $('mode-semantic').setAttribute('aria-pressed', state.mode === 'semantic');
+  $('mode-keyword').setAttribute('aria-pressed', state.mode === 'keyword');
+  $('q').placeholder = state.mode === 'semantic'
+    ? 'Search by meaning, e.g. “wildfires in California” or “Supreme Court abortion ruling”'
+    : 'Search for exact words';
+  const src = state.similarTo && state.index.get(state.similarTo);
+  $('similar-chip').innerHTML = src
+    ? `<div class="chip"><span>Similar to: ${esc(src.h)}</span><button type="button" id="clear-similar" aria-label="Clear similar search">×</button></div>`
+    : '';
+  if (src) $('clear-similar').onclick = () => { state.similarTo = null; syncControls(); run(); };
+}
+
+function bind() {
+  let timer;
+  $('q').addEventListener('input', () => {
+    if (state.similarTo) { state.similarTo = null; syncControls(); }
+    clearTimeout(timer);
+    timer = setTimeout(run, state.mode === 'semantic' ? 450 : 150);
+  });
+  $('q').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(timer); run(); } });
+  $('clear').onclick = () => { $('q').value = ''; $('q').focus(); run(); };
+  $('topic').onchange = run;
+  $('range').onchange = run;
+  $('mode-semantic').onclick = () => { state.mode = 'semantic'; syncControls(); run(); };
+  $('mode-keyword').onclick = () => { state.mode = 'keyword'; syncControls(); run(); };
+  $('more').onclick = showMore;
+  $('alerts').addEventListener('click', e => {
+    const id = e.target.closest('[data-similar]')?.dataset.similar;
+    if (!id) return;
+    state.similarTo = id;
+    $('q').value = '';
+    syncControls();
+    window.scrollTo({ top: $('similar-chip').offsetTop - 80, behavior: 'smooth' });
+    run();
+  });
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => renderChart(state.results.map(r => r.a)), 150); });
+}
+
+function readUrl() {
+  const p = new URLSearchParams(location.search);
+  if (p.get('q')) $('q').value = p.get('q');
+  if (p.get('mode') === 'keyword' || (p.get('mode') === 'semantic' && state.meta)) state.mode = p.get('mode');
+  if (p.get('topic')) $('topic').value = p.get('topic');
+  if (p.get('range')) $('range').value = p.get('range');
+  if (p.get('similar') && state.index.has(p.get('similar')) && state.meta) state.similarTo = p.get('similar');
+}
+
+function writeUrl() {
+  const p = new URLSearchParams();
+  const q = $('q').value.trim();
+  if (state.similarTo) p.set('similar', state.similarTo);
+  else if (q) p.set('q', q);
+  if (state.mode === 'keyword' && state.meta) p.set('mode', 'keyword');
+  if ($('topic').value) p.set('topic', $('topic').value);
+  if ($('range').value) p.set('range', $('range').value);
+  const s = p.toString();
+  history.replaceState(null, '', s ? `?${s}` : location.pathname);
+}
+
+init().catch(err => {
+  console.error(err);
+  setHint('');
+  $('alerts').innerHTML = '<li class="empty">The alerts could not be loaded. Please try again later.</li>';
+});
+</script>
 </body>
 </html>

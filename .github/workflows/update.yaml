@@ -35,6 +35,15 @@ jobs:
       - name: Run RSS
         run: python make_rss.py
 
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-bge-small-en-v1.5
+
+      - name: Build site data and semantic search index
+        run: python make_search_index.py
+
       - name: Sync alerts.json to site directory
         run: cp alerts.json site/alerts.json
 
