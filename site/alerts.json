@@ -501683,5 +501683,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "26658770-f34f-11f1-9a7b-000000a1ace5",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Senate Democrats say they\u2019re close to deal with White House to stop funding Iran war, a key hurdle in averting government shutdown",
+            "ios": {
+                "alert": {
+                    "body": "Senate Democrats say they\u2019re close to deal with White House to stop funding Iran war, a key hurdle in averting government shutdown",
+                    "title": "Breaking News"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/business/2026/12/08/democrats-say-theyre-close-deal-with-white-house-stop-funding-iran-war/",
+                        "datetime": "2026-12-08T21:34:29.413000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1877e5bec1773000000022",
+                        "targetTopic": "breaking-news",
+                        "text": "The plan would block the Trump administration from using money toward offensive attacks in the Iran war unless it seeks approval from Congress."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
