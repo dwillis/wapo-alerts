@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story map — Post Alerts</title>
+<meta name="description" content="Every Washington Post push alert, placed by meaning, with labelled story clusters.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap wide">
+  <header class="masthead">
+    <div class="top">
+      <h1>Post Alerts</h1>
+      <nav aria-label="Data">
+        <a href="latest.rss">RSS</a>
+        <a href="https://github.com/dwillis/wapo-alerts/blob/main/alerts.csv">CSV</a>
+        <a href="https://github.com/dwillis/wapo-alerts">GitHub</a>
+      </nav>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a href="./">Search</a>
+      <a href="map.html" aria-current="page">Story map</a>
+      <a href="when.html">Time of day</a>
+    </nav>
+  </header>
+
+  <p class="lede">Every alert is a dot, placed by what it is about: alerts on the same story sit close together,
+    and related stories sit near each other. Labels name the largest clusters. Darker dots are more recent.
+    Scroll or pinch to zoom, drag to move, and click a dot or label to see the story.</p>
+
+  <div class="map-controls">
+    <input type="search" id="q" placeholder="Highlight words, e.g. tariffs" aria-label="Highlight alerts containing words" autocomplete="off">
+    <label>Topic <select id="topic"><option value="">All</option></select></label>
+    <label>Show
+      <select id="window">
+        <option value="">All time</option>
+        <option value="30">One month at a time</option>
+        <option value="91">Three months at a time</option>
+        <option value="365">One year at a time</option>
+      </select>
+    </label>
+    <input type="range" id="end" min="0" max="0" value="0" aria-label="End of time window" disabled>
+    <span class="window-label" id="window-label"></span>
+    <button type="button" class="btn" id="play" disabled>Play</button>
+  </div>
+
+  <div class="map-layout">
+    <div class="map-stage" id="stage">
+      <canvas id="canvas" aria-label="Scatter map of alerts by meaning" role="img"></canvas>
+      <div class="map-zoom">
+        <button type="button" class="btn" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" class="btn" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" class="btn" id="zoom-reset" aria-label="Reset view" title="Reset view">⟲</button>
+      </div>
+      <div class="map-legend" id="legend"></div>
+      <div class="map-status" id="status">Loading the map…</div>
+      <div class="map-tip" id="tip"></div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+
+  <footer>
+    The layout comes from <a href="https://umap-learn.readthedocs.io/">UMAP</a> run on each alert’s
+    <a href="https://huggingface.co/BAAI/bge-small-en-v1.5">bge-small-en-v1.5</a> embedding, and clusters from HDBSCAN;
+    cluster labels are each cluster’s most distinctive words, chosen automatically. Distances on the map are approximate:
+    nearby dots are similar, but far-apart regions are not necessarily unrelated. Not affiliated with The Washington Post.
+  </footer>
+</div>
+
+<script type="module">
+const TOPIC_NAMES = {
+  'breaking-news': 'Breaking news', editors_picks: 'Editors’ picks', news_quiz: 'News quiz',
+  the7_briefs: 'The 7', us: 'U.S.', special_report: 'Special report', whats_new: 'What’s new',
+};
+const topicName = k => TOPIC_NAMES[k] || (k ? k.replace(/[_-]/g, ' ').replace(/^\w/, c => c.toUpperCase()) : 'Other');
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DAY = 864e5;
+
+// Sequential blue ramp, oldest -> newest (selected separately for each surface).
+const RAMP = {
+  light: ['#b6d5f8', '#84b9f3', '#519ced', '#257de0', '#1b64be', '#0f4a96', '#0e3d7e'],
+  dark: ['#1757ac', '#1b64be', '#2370cd', '#338ced', '#6aabf1', '#9dc8f7', '#cce3fd'],
+};
+const FADED = { light: '#dedede', dark: '#363636' };
+const PICK = { light: '#f47230', dark: '#e76624' };   // selected story
+const BUCKETS = 48;
+
+const dark = matchMedia('(prefers-color-scheme: dark)');
+const S = {
+  alerts: [], x: null, y: null, c: null, clusters: [], byCluster: new Map(), grid: 10000,
+  t0: 0, t1: 0, bucket: null, match: null, active: false,
+  view: { k: 1, tx: 0, ty: 0 }, base: 1, W: 0, H: 0, dpr: 1,
+  labelBoxes: [], selected: null, current: null, playing: null,
+};
+
+/* ---------- data ---------- */
+
+async function init() {
+  const [alerts, map] = await Promise.all([
+    fetch('alerts-lite.json').then(r => r.json()),
+    fetch('map.json').then(r => { if (!r.ok) throw new Error('map'); return r.json(); }),
+  ]);
+  if (map.x.length !== alerts.length) {
+    $('status').textContent = 'The map is being rebuilt. Please check back in an hour.';
+    return;
+  }
+  S.alerts = alerts;
+  alerts.forEach((a, i) => { a.t = Date.parse(a.d); a.i = i; a._hay = `${a.h}\n${a.s}`.toLowerCase(); });
+  S.x = Float32Array.from(map.x); S.y = Float32Array.from(map.y); S.c = Int32Array.from(map.c);
+  S.grid = map.grid;
+  S.clusters = map.clusters.sort((a, b) => b.n - a.n);
+  S.clusters.forEach(cl => { cl.rows = []; S.byCluster.set(cl.id, cl); });
+  alerts.forEach((a, i) => S.byCluster.get(S.c[i])?.rows.push(i));
+  S.t0 = alerts[alerts.length - 1].t; S.t1 = alerts[0].t;
+  S.bucket = new Uint8Array(alerts.length);
+  alerts.forEach((a, i) => { S.bucket[i] = Math.min(BUCKETS - 1, Math.floor(((a.t - S.t0) / (S.t1 - S.t0)) * BUCKETS)); });
+  S.match = new Uint8Array(alerts.length).fill(1);
+
+  const counts = {};
+  alerts.forEach(a => { counts[a.k] = (counts[a.k] || 0) + 1; });
+  Object.keys(counts).sort((a, b) => counts[b] - counts[a])
+    .forEach(k => $('topic').add(new Option(`${topicName(k)} (${counts[k].toLocaleString()})`, k)));
+  const days = Math.ceil((S.t1 - S.t0) / DAY);
+  $('end').max = days; $('end').value = days;
+
+  $('status').remove();
+  bind();
+  resize();
+  applyFilters();
+  renderDefaultPanel();
+}
+
+/* ---------- colour ---------- */
+
+function mode() { return dark.matches ? 'dark' : 'light'; }
+
+function rampColor(t) {
+  const r = RAMP[mode()], p = t * (r.length - 1), i = Math.min(r.length - 2, Math.floor(p)), f = p - i;
+  const a = hex(r[i]), b = hex(r[i + 1]);
+  return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(',')})`;
+}
+function hex(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
+
+function renderLegend() {
+  const r = RAMP[mode()];
+  const fmt = t => new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  $('legend').innerHTML = `Date of alert<span class="ramp" style="background:linear-gradient(90deg,${r.join(',')})"></span>
+    <span class="ends"><span>${fmt(S.t0)}</span><span>${fmt(S.t1)}</span></span>`;
+}
+
+/* ---------- view ---------- */
+
+function resize() {
+  const cv = $('canvas');
+  S.dpr = devicePixelRatio || 1;
+  S.W = cv.clientWidth; S.H = cv.clientHeight;
+  cv.width = Math.round(S.W * S.dpr); cv.height = Math.round(S.H * S.dpr);
+  const firstFit = !S.base || S.base === 1;
+  S.base = Math.min(S.W, S.H) / S.grid * 0.92;
+  if (firstFit) resetView(); else draw();
+}
+
+function resetView() {
+  // Frame where most alerts are, so a few far-off clusters don't shrink everything else.
+  const q = (arr, p) => { const a = Array.from(arr).sort((m, n) => m - n); return a[Math.floor(p * (a.length - 1))]; };
+  S.fit ||= { x0: q(S.x, 0.02), x1: q(S.x, 0.98), y0: q(S.y, 0.02), y1: q(S.y, 0.98) };
+  const { x0, x1, y0, y1 } = S.fit;
+  const k = Math.min(S.W / ((x1 - x0) * S.base), S.H / ((y1 - y0) * S.base)) * 0.9;
+  S.view = { k, tx: S.W / 2 - ((x0 + x1) / 2) * S.base * k, ty: S.H / 2 - ((y0 + y1) / 2) * S.base * k };
+  draw();
+}
+
+const sx = i => S.x[i] * S.base * S.view.k + S.view.tx;
+const sy = i => S.y[i] * S.base * S.view.k + S.view.ty;
+
+function zoomAt(px, py, factor) {
+  const k = Math.min(60, Math.max(0.4, S.view.k * factor));
+  const f = k / S.view.k;
+  S.view.tx = px - (px - S.view.tx) * f;
+  S.view.ty = py - (py - S.view.ty) * f;
+  S.view.k = k;
+  draw();
+}
+
+/* ---------- drawing ---------- */
+
+let raf = 0;
+function draw() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); }
+
+function paint() {
+  const cv = $('canvas'), ctx = cv.getContext('2d');
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.clearRect(0, 0, S.W, S.H);
+  const r = Math.min(5, Math.max(1.6, 1.1 * Math.sqrt(S.view.k)));
+  const m = mode();
+  const n = S.alerts.length;
+  const inView = i => { const X = sx(i), Y = sy(i); return X > -10 && X < S.W + 10 && Y > -10 && Y < S.H + 10; };
+
+  const dot = (path, i, rad) => { const X = sx(i), Y = sy(i); path.moveTo(X + rad, Y); path.arc(X, Y, rad, 0, 6.2832); };
+
+  if (S.active) {
+    const faded = new Path2D();
+    for (let i = 0; i < n; i++) if (!S.match[i] && inView(i)) dot(faded, i, r * 0.8);
+    ctx.fillStyle = FADED[m]; ctx.fill(faded);
+  }
+  // Oldest first, so recent alerts sit on top.
+  const paths = Array.from({ length: BUCKETS }, () => new Path2D());
+  for (let i = n - 1; i >= 0; i--) if (S.match[i] && inView(i)) dot(paths[S.bucket[i]], i, S.active ? r * 1.15 : r);
+  paths.forEach((p, b) => { ctx.fillStyle = rampColor((b + 0.5) / BUCKETS); ctx.fill(p); });
+
+  if (S.selected != null) {
+    const cl = S.byCluster.get(S.selected);
+    const p = new Path2D();
+    (cl ? cl.rows : []).forEach(i => { if (inView(i)) dot(p, i, r * 1.15); });
+    ctx.fillStyle = PICK[m]; ctx.fill(p);
+  }
+  if (S.current != null) {
+    ctx.beginPath(); ctx.arc(sx(S.current), sy(S.current), r + 4, 0, 6.2832);
+    ctx.strokeStyle = getComputedStyle(document.body).color; ctx.lineWidth = 2; ctx.stroke();
+  }
+  drawLabels(ctx);
+}
+
+function drawLabels(ctx) {
+  const ink = getComputedStyle(document.body).color;
+  const bg = getComputedStyle(document.body).backgroundColor;
+  S.labelBoxes = [];
+  const placed = [];
+  const maxN = S.clusters[0]?.n || 1;
+  for (const cl of S.clusters) {
+    let x = cl.x, y = cl.y;
+    if (S.active) {
+      // Label a cluster only where it has matching alerts, at their middle.
+      const hits = cl.rows.filter(i => S.match[i]);
+      if (hits.length < 3 || hits.length < cl.rows.length * 0.15) continue;
+      x = median(hits.map(i => S.x[i])); y = median(hits.map(i => S.y[i]));
+    }
+    const X = x * S.base * S.view.k + S.view.tx, Y = y * S.base * S.view.k + S.view.ty;
+    if (X < 0 || X > S.W || Y < 0 || Y > S.H) continue;
+    const size = Math.round(11 + 4 * Math.sqrt(cl.n / maxN));
+    ctx.font = `${cl.id === S.selected ? 700 : 600} ${size}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+    const text = cl.label;
+    const w = ctx.measureText(text).width, h = size + 2;
+    const box = { x0: X - w / 2 - 3, x1: X + w / 2 + 3, y0: Y - h / 2 - 1, y1: Y + h / 2 + 1, id: cl.id };
+    if (box.x0 < 2 || box.x1 > S.W - 2) continue;
+    if (placed.some(b => b.x0 < box.x1 && box.x0 < b.x1 && b.y0 < box.y1 && box.y0 < b.y1)) continue;
+    placed.push(box);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = bg; ctx.strokeText(text, X, Y);
+    ctx.fillStyle = ink; ctx.fillText(text, X, Y);
+    S.labelBoxes.push(box);
+  }
+}
+
+function median(a) { const s = a.slice().sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; }
+
+/* ---------- filters ---------- */
+
+function applyFilters() {
+  const terms = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const topic = $('topic').value;
+  const win = Number($('window').value);
+  const end = S.t0 + Number($('end').value) * DAY + DAY;
+  const start = end - win * DAY;
+  S.active = !!(terms.length || topic || win);
+  let count = 0;
+  S.alerts.forEach((a, i) => {
+    const ok = (!topic || a.k === topic) && (!win || (a.t >= start && a.t < end)) && terms.every(t => a._hay.includes(t));
+    S.match[i] = ok ? 1 : 0; count += ok;
+  });
+  $('end').disabled = !win; $('play').disabled = !win;
+  const fmt = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  $('window-label').textContent = win ? `${fmt(Math.max(start, S.t0))} – ${fmt(Math.min(end - DAY, S.t1))}` : '';
+  $('canvas').setAttribute('aria-label', `Scatter map of ${count.toLocaleString()} alerts by meaning`);
+  renderLegend();
+  draw();
+  if (S.selected == null && S.current == null) renderDefaultPanel();
+}
+
+/* ---------- panel ---------- */
+
+function renderDefaultPanel() {
+  const pool = S.active
+    ? S.clusters.map(cl => ({ cl, n: cl.rows.reduce((s, i) => s + S.match[i], 0) })).filter(o => o.n >= 3).sort((a, b) => b.n - a.n)
+    : S.clusters.map(cl => ({ cl, n: cl.n }));
+  $('panel').innerHTML = `<h2>${S.active ? 'Biggest stories in this view' : 'Biggest stories'}</h2>
+    <p class="sub">Click a story to highlight it on the map.</p>
+    ${pool.length ? `<ol>${pool.slice(0, 15).map(({ cl, n }) =>
+      `<li><a href="#" data-cluster="${cl.id}">${esc(cl.label)}</a><span class="when">${n.toLocaleString()} alerts · ${span(cl)}</span></li>`).join('')}</ol>`
+      : '<p class="empty-panel">No story clusters match these filters.</p>'}`;
+}
+
+function span(cl) {
+  const f = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  const a = f(cl.first), b = f(cl.last);
+  return a === b ? a : `${a} – ${b}`;
+}
+
+function selectCluster(id, currentRow = null) {
+  S.selected = id; S.current = currentRow;
+  draw();
+  const cl = S.byCluster.get(id);
+  if (!cl) return showLone(currentRow);
+  const rows = cl.rows; // newest first, as in alerts-lite.json
+  const topics = {};
+  rows.forEach(i => { const k = S.alerts[i].k; topics[k] = (topics[k] || 0) + 1; });
+  const top = Object.entries(topics).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => topicName(k)).join(', ');
+  const shown = rows.slice(0, 60);
+  if (currentRow != null && !shown.includes(currentRow)) shown.unshift(currentRow);
+  $('panel').innerHTML = `<p class="sub"><a href="#" id="back">← All stories</a></p>
+    <h2>${esc(cl.label)}</h2>
+    <p class="sub">${cl.n.toLocaleString()} alerts · ${span(cl)} · mostly ${esc(top)}</p>
+    ${spark(rows)}
+    <ol>${shown.map(i => alertItem(i, i === currentRow)).join('')}</ol>
+    ${rows.length > shown.length ? `<p class="sub">and ${(rows.length - shown.length).toLocaleString()} older alerts.</p>` : ''}`;
+  bindPanel();
+}
+
+function showLone(i) {
+  const a = S.alerts[i];
+  $('panel').innerHTML = `<p class="sub"><a href="#" id="back">← All stories</a></p>
+    <h2>Not part of a story cluster</h2>
+    <p class="sub">This alert has no close group of related alerts.</p>
+    <ol>${alertItem(i, true)}</ol>
+    <a class="more-link" href="./?similar=${encodeURIComponent(a.id)}">Find similar alerts →</a>`;
+  bindPanel();
+}
+
+function alertItem(i, current) {
+  const a = S.alerts[i];
+  const when = new Date(a.t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const head = a.u ? `<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.h)}</a>` : `<strong>${esc(a.h)}</strong>`;
+  return `<li${current ? ' class="current"' : ''}>${head}<span class="when">${esc(topicName(a.k))} · ${when}</span></li>`;
+}
+
+function spark(rows) {
+  // Alerts per month across the whole archive, so stories can be compared.
+  const m0 = new Date(S.t0), m1 = new Date(S.t1);
+  const months = (m1.getFullYear() - m0.getFullYear()) * 12 + m1.getMonth() - m0.getMonth() + 1;
+  const bins = new Array(months).fill(0);
+  rows.forEach(i => { const d = new Date(S.alerts[i].t); bins[(d.getFullYear() - m0.getFullYear()) * 12 + d.getMonth() - m0.getMonth()]++; });
+  const max = Math.max(...bins), W = 300, H = 40, bw = W / months;
+  const peak = bins.indexOf(max);
+  const peakName = new Date(m0.getFullYear(), m0.getMonth() + peak, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Alerts per month; peak ${max} in ${peakName}">${
+    bins.map((n, j) => n ? `<rect x="${j * bw + 0.5}" y="${H - (n / max) * H}" width="${Math.max(1, bw - 1)}" height="${(n / max) * H}"><title>${n}</title></rect>` : '').join('')
+  }</svg><p class="sub">Alerts per month, ${new Date(S.t0).getFullYear()}–${new Date(S.t1).getFullYear()}. Peak: ${max} in ${peakName}.</p>`;
+}
+
+function bindPanel() {
+  const back = $('back');
+  if (back) back.onclick = e => { e.preventDefault(); S.selected = null; S.current = null; draw(); renderDefaultPanel(); };
+}
+
+/* ---------- interaction ---------- */
+
+function nearest(px, py, maxDist = 9) {
+  let best = -1, bd = maxDist * maxDist;
+  for (let i = 0; i < S.alerts.length; i++) {
+    if (S.active && !S.match[i]) continue;
+    const dx = sx(i) - px, dy = sy(i) - py, d = dx * dx + dy * dy;
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+
+function labelAt(px, py) {
+  return S.labelBoxes.find(b => px >= b.x0 && px <= b.x1 && py >= b.y0 && py <= b.y1);
+}
+
+function bind() {
+  const cv = $('canvas'), tip = $('tip');
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const pointers = new Map();
+  let drag = null, moved = false, pinch = null;
+
+  cv.addEventListener('pointerdown', e => {
+    cv.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, pos(e));
+    if (pointers.size === 1) { drag = { p: pos(e), tx: S.view.tx, ty: S.view.ty }; moved = false; }
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), k: S.view.k };
+      drag = null;
+    }
+  });
+  cv.addEventListener('pointermove', e => {
+    const p = pos(e);
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, p);
+    if (pinch && pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (pinch.k * d / pinch.d) / S.view.k);
+      moved = true;
+      return;
+    }
+    if (drag) {
+      const dx = p[0] - drag.p[0], dy = p[1] - drag.p[1];
+      if (Math.abs(dx) + Math.abs(dy) > 3) { moved = true; cv.classList.add('dragging'); }
+      if (moved) { S.view.tx = drag.tx + dx; S.view.ty = drag.ty + dy; tip.style.display = 'none'; draw(); }
+      return;
+    }
+    hover(p);
+  });
+  const end = e => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (drag && !moved && e.type === 'pointerup') click(pos(e));
+    if (pointers.size === 0) { drag = null; cv.classList.remove('dragging'); }
+  };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  cv.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    const [px, py] = pos(e);
+    zoomAt(px, py, Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018)));
+  }, { passive: false });
+  cv.addEventListener('dblclick', e => { const [px, py] = pos(e); zoomAt(px, py, 2); });
+
+  $('zoom-in').onclick = () => zoomAt(S.W / 2, S.H / 2, 1.6);
+  $('zoom-out').onclick = () => zoomAt(S.W / 2, S.H / 2, 1 / 1.6);
+  $('zoom-reset').onclick = resetView;
+
+  let qt;
+  $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(applyFilters, 200); });
+  $('topic').onchange = applyFilters;
+  $('window').onchange = () => {
+    if ($('window').value && Number($('end').value) >= Number($('end').max)) $('end').value = Math.min(Number($('end').max), Number($('window').value));
+    stop(); applyFilters();
+  };
+  $('end').oninput = applyFilters;
+  $('play').onclick = () => (S.playing ? stop() : play());
+
+  $('panel').addEventListener('click', e => {
+    const id = e.target.closest('[data-cluster]')?.dataset.cluster;
+    if (id == null) return;
+    e.preventDefault();
+    selectCluster(Number(id));
+    focusCluster(Number(id));
+  });
+
+  new ResizeObserver(() => resize()).observe(cv);
+  dark.addEventListener('change', () => { renderLegend(); draw(); });
+}
+
+function hover([px, py]) {
+  const tip = $('tip');
+  const lb = labelAt(px, py);
+  const i = lb ? -1 : nearest(px, py);
+  $('canvas').style.cursor = lb || i >= 0 ? 'pointer' : '';
+  if (i < 0) { tip.style.display = 'none'; return; }
+  const a = S.alerts[i];
+  const cl = S.byCluster.get(S.c[i]);
+  tip.innerHTML = `${esc(a.h)}<div class="when">${esc(topicName(a.k))} · ${new Date(a.t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}${cl && cl.label !== topicName(a.k) ? ` · ${esc(cl.label)}` : ''}</div>`;
+  tip.style.display = 'block';
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = `${Math.min(S.W - w - 8, Math.max(8, sx(i) + 12))}px`;
+  tip.style.top = `${sy(i) - h - 10 < 8 ? sy(i) + 14 : sy(i) - h - 10}px`;
+}
+
+function click([px, py]) {
+  const lb = labelAt(px, py);
+  if (lb) return selectCluster(lb.id);
+  const i = nearest(px, py);
+  if (i >= 0) return selectCluster(S.c[i], i);
+  if (S.selected != null) { S.selected = null; S.current = null; draw(); renderDefaultPanel(); }
+}
+
+function focusCluster(id) {
+  const cl = S.byCluster.get(id);
+  if (!cl) return;
+  const xs = cl.rows.map(i => S.x[i]).sort((a, b) => a - b), ys = cl.rows.map(i => S.y[i]).sort((a, b) => a - b);
+  const q = (a, p) => a[Math.floor(p * (a.length - 1))];
+  const w = Math.max(q(xs, 0.95) - q(xs, 0.05), S.grid / 25), h = Math.max(q(ys, 0.95) - q(ys, 0.05), S.grid / 25);
+  const k = Math.min(30, Math.max(1, Math.min(S.W / (w * S.base), S.H / (h * S.base)) * 0.35));
+  S.view.k = k;
+  S.view.tx = S.W / 2 - cl.x * S.base * k;
+  S.view.ty = S.H / 2 - cl.y * S.base * k;
+  draw();
+}
+
+function play() {
+  const el = $('end');
+  if (Number(el.value) >= Number(el.max)) el.value = Math.min(Number(el.max), Number($('window').value));
+  $('play').textContent = 'Pause';
+  S.playing = setInterval(() => {
+    el.value = Math.min(Number(el.max), Number(el.value) + 7);
+    applyFilters();
+    if (Number(el.value) >= Number(el.max)) stop();
+  }, 140);
+}
+function stop() { clearInterval(S.playing); S.playing = null; $('play').textContent = 'Play'; }
+
+init().catch(err => { console.error(err); const s = $('status'); if (s) s.textContent = 'The map could not be loaded.'; });
+</script>
+</body>
+</html>

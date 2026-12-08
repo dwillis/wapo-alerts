@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time of day — Post Alerts</title>
+<meta name="description" content="When The Washington Post sends push alerts, by hour and day of the week.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap wide">
+  <header class="masthead">
+    <div class="top">
+      <h1>Post Alerts</h1>
+      <nav aria-label="Data">
+        <a href="latest.rss">RSS</a>
+        <a href="https://github.com/dwillis/wapo-alerts/blob/main/alerts.csv">CSV</a>
+        <a href="https://github.com/dwillis/wapo-alerts">GitHub</a>
+      </nav>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a href="./">Search</a>
+      <a href="map.html">Story map</a>
+      <a href="when.html" aria-current="page">Time of day</a>
+    </nav>
+  </header>
+
+  <p class="lede">When does the Post buzz your phone? Each square is one hour of one day of the week, in Eastern time;
+    darker squares mean a bigger share of alerts went out then.</p>
+
+  <div class="heat-controls">
+    <label>Period <select id="period"></select></label>
+    <label>Topic colour scale
+      <select id="scale">
+        <option value="own">Each topic on its own scale</option>
+        <option value="shared">One scale for all topics</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="heat-summary" id="summary"></p>
+
+  <section class="heat-main heat" aria-labelledby="all-title">
+    <div class="section-head" style="margin-top:16px">
+      <h2 id="all-title">All alerts</h2>
+      <span class="meta" id="all-meta"></span>
+    </div>
+    <div id="main-heat"></div>
+    <div class="heat-legend" id="legend"></div>
+    <details class="table-view"><summary>View as table</summary><div class="scroll" id="table"></div></details>
+  </section>
+
+  <section class="block heat" aria-labelledby="topics-title">
+    <div class="section-head">
+      <h2 id="topics-title">By topic</h2>
+      <span class="meta">Topics with at least 30 alerts in the period</span>
+    </div>
+    <div class="multiples" id="multiples"></div>
+  </section>
+
+  <footer>
+    Times are when each alert was sent, converted to U.S. Eastern time (including daylight saving).
+    Not affiliated with The Washington Post.
+  </footer>
+</div>
+<div class="tooltip" id="tooltip" role="presentation"></div>
+
+<script type="module">
+const TOPIC_NAMES = {
+  'breaking-news': 'Breaking news', editors_picks: 'Editors’ picks', news_quiz: 'News quiz',
+  the7_briefs: 'The 7', us: 'U.S.', special_report: 'Special report', whats_new: 'What’s new',
+};
+const topicName = k => TOPIC_NAMES[k] || (k ? k.replace(/[_-]/g, ' ').replace(/^\w/, c => c.toUpperCase()) : 'Other');
+const $ = id => document.getElementById(id);
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const WD = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+const RAMP = {
+  light: ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'],
+  dark: ['#0e3d7e', '#1757ac', '#2370cd', '#338ced', '#6aabf1', '#9dc8f7', '#cce3fd'],
+};
+const dark = matchMedia('(prefers-color-scheme: dark)');
+const mode = () => (dark.matches ? 'dark' : 'light');
+
+const hourName = h => (h === 0 ? 'midnight' : h === 12 ? 'noon' : h < 12 ? `${h} a.m.` : `${h - 12} p.m.`);
+const hourShort = h => (h === 0 ? '12a' : h === 12 ? '12p' : h < 12 ? `${h}a` : `${h - 12}p`);
+const hourRange = h => `${hourName(h)}–${hourName((h + 1) % 24)}`;
+
+let alerts = [];
+
+async function init() {
+  const raw = await fetch('alerts-lite.json').then(r => r.json());
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hourCycle: 'h23' });
+  alerts = raw.map(a => {
+    const t = new Date(a.d);
+    const parts = Object.fromEntries(fmt.formatToParts(t).map(p => [p.type, p.value]));
+    return { k: a.k, t, wd: WD[parts.weekday], hr: Number(parts.hour) % 24 };
+  });
+  const years = [...new Set(alerts.map(a => a.t.getFullYear()))].sort();
+  const opts = [['all', 'All time'], ['365', 'Past 12 months'], ['90', 'Past 90 days'], ...years.reverse().map(y => [`y${y}`, String(y)])];
+  opts.forEach(([v, l]) => $('period').add(new Option(l, v)));
+  $('period').onchange = render;
+  $('scale').onchange = render;
+  dark.addEventListener('change', render);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+  render();
+}
+
+function inPeriod() {
+  const v = $('period').value;
+  if (v === 'all') return alerts;
+  if (v.startsWith('y')) { const y = Number(v.slice(1)); return alerts.filter(a => a.t.getFullYear() === y); }
+  const since = Date.now() - Number(v) * 864e5;
+  return alerts.filter(a => a.t >= since);
+}
+
+function grid(list) {
+  const g = Array.from({ length: 7 }, () => new Array(24).fill(0));
+  list.forEach(a => g[a.wd][a.hr]++);
+  return g;
+}
+
+function color(v) {
+  if (v <= 0) return null;
+  const r = RAMP[mode()], p = Math.min(1, v) * (r.length - 1), i = Math.min(r.length - 2, Math.floor(p)), f = p - i;
+  const hx = h => [1, 3, 5].map(j => parseInt(h.slice(j, j + 2), 16));
+  const a = hx(r[i]), b = hx(r[i + 1]);
+  return `rgb(${a.map((x, j) => Math.round(x + (b[j] - x) * f)).join(',')})`;
+}
+
+function render() {
+  const list = inPeriod();
+  const g = grid(list);
+  const total = list.length;
+  $('all-meta').textContent = `${total.toLocaleString()} alerts`;
+  $('summary').textContent = total ? summarize(g, total) : 'No alerts in this period.';
+
+  const width = $('main-heat').clientWidth || 900;
+  $('main-heat').innerHTML = heatSvg(g, total, { width, max: maxShare(g, total), big: true, label: 'All alerts' });
+  const r = RAMP[mode()];
+  $('legend').innerHTML = `<span>Smaller share</span><span class="ramp" style="background:linear-gradient(90deg,${r.join(',')})"></span><span>Larger share</span>`;
+  $('table').innerHTML = `<table><thead><tr><th>Hour (ET)</th>${DAYS.map(d => `<th>${d.slice(0, 3)}</th>`).join('')}</tr></thead><tbody>${
+    Array.from({ length: 24 }, (_, h) => `<tr><td>${hourRange(h)}</td>${g.map(row => `<td>${row[h]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+  const byTopic = {};
+  list.forEach(a => (byTopic[a.k] ||= []).push(a));
+  const topics = Object.entries(byTopic).filter(([, l]) => l.length >= 30).sort((a, b) => b[1].length - a[1].length);
+  const grids = topics.map(([k, l]) => ({ k, n: l.length, g: grid(l) }));
+  const shared = Math.max(...grids.map(o => maxShare(o.g, o.n)), 0);
+  const cellW = Math.min(260, ($('multiples').clientWidth || 900));
+  $('multiples').innerHTML = grids.map(o => {
+    const p = peak(o.g);
+    return `<figure><figcaption>${topicName(o.k)} <span>${o.n.toLocaleString()}</span></figcaption>
+      ${heatSvg(o.g, o.n, { width: cellW, max: $('scale').value === 'shared' ? shared : maxShare(o.g, o.n), label: topicName(o.k) })}
+      <div class="peak">Busiest: ${DAYS[p.d].slice(0, 3)}, ${hourRange(p.h)}</div></figure>`;
+  }).join('') || '<p class="sub">No topic has 30 alerts in this period.</p>';
+
+  bindTips();
+}
+
+function maxShare(g, n) { return n ? Math.max(...g.flat()) / n : 0; }
+function peak(g) {
+  let best = { d: 0, h: 0, v: -1 };
+  g.forEach((row, d) => row.forEach((v, h) => { if (v > best.v) best = { d, h, v }; }));
+  return best;
+}
+
+function heatSvg(g, n, { width, max, big = false, label }) {
+  const left = big ? 80 : 14, top = big ? 52 : 14, right = big ? 64 : 0;
+  const cw = (width - left - right) / 24, ch = big ? Math.max(18, Math.min(34, cw)) : Math.max(7, cw * 0.95);
+  const H = top + ch * 7 + (big ? 4 : 2);
+  let s = `<svg viewBox="0 0 ${width} ${H}" role="img" aria-label="${label}: alerts by weekday and hour, Eastern time">`;
+  if (big) {
+    // Totals by hour (above) and by weekday (right).
+    const cols = Array.from({ length: 24 }, (_, h) => g.reduce((t, row) => t + row[h], 0));
+    const rows = g.map(row => row.reduce((t, v) => t + v, 0));
+    const cm = Math.max(1, ...cols), rm = Math.max(1, ...rows), barH = 30, barW = right - 14;
+    cols.forEach((v, h) => {
+      const bh = (v / cm) * barH;
+      if (v) s += `<rect class="marg" x="${left + h * cw + 1}" y="${top - 18 - bh}" width="${cw - 2}" height="${bh}" rx="1.5" data-tip="${hourRange(h)} ET, all days: ${v.toLocaleString()} alerts (${pct(v, n)})"/>`;
+    });
+    rows.forEach((v, d) => {
+      const bw = (v / rm) * barW;
+      if (v) s += `<rect class="marg" x="${left + 24 * cw + 8}" y="${top + d * ch + 1}" width="${bw}" height="${ch - 2}" rx="1.5" data-tip="${DAYS[d]}s, all hours: ${v.toLocaleString()} alerts (${pct(v, n)})"/>`;
+    });
+  }
+  g.forEach((row, d) => {
+    s += `<text x="${left - 6}" y="${top + d * ch + ch / 2 + 4}" text-anchor="end">${big ? DAYS[d] : DAYS[d][0]}</text>`;
+    row.forEach((v, h) => {
+      const fill = color(n && max ? v / n / max : 0) || 'var(--field)';
+      s += `<rect class="cell" x="${left + h * cw}" y="${top + d * ch}" width="${cw}" height="${ch}" rx="${big ? 2 : 1}" fill="${fill}"
+        data-tip="${DAYS[d]}s, ${hourRange(h)} ET: ${v.toLocaleString()} ${v === 1 ? 'alert' : 'alerts'} (${pct(v, n)})"/>`;
+    });
+  });
+  const every = big ? 3 : 6;
+  for (let h = 0; h < 24; h += every) {
+    s += `<text x="${left + h * cw}" y="${top - (big ? 4 : 3)}">${hourShort(h)}</text>`;
+  }
+  return s + '</svg>';
+}
+
+function pct(v, n) { return n ? `${(v / n * 100).toFixed(v / n < 0.01 ? 1 : 0)}%` : '0%'; }
+
+function summarize(g, n) {
+  const hours = Array.from({ length: 24 }, (_, h) => g.reduce((t, row) => t + row[h], 0));
+  const days = g.map(row => row.reduce((t, v) => t + v, 0));
+  const ph = hours.indexOf(Math.max(...hours));
+  // Quietest stretch of four consecutive hours.
+  let qs = 0, qv = Infinity;
+  for (let h = 0; h < 24; h++) { const v = [0, 1, 2, 3].reduce((t, j) => t + hours[(h + j) % 24], 0); if (v < qv) { qv = v; qs = h; } }
+  const weekday = days.slice(0, 5).reduce((a, b) => a + b, 0) / 5, weekend = (days[5] + days[6]) / 2;
+  const pd = days.indexOf(Math.max(...days));
+  const diff = Math.round((1 - weekend / weekday) * 100);
+  return `The busiest hour is ${hourRange(ph)} Eastern, with ${pct(hours[ph], n)} of alerts, and the busiest day is ${DAYS[pd]}. `
+    + `The quietest stretch is ${hourName(qs)} to ${hourName((qs + 4) % 24)}, when only ${pct(qv, n)} go out. `
+    + (diff > 0 ? `Weekend days get ${diff}% fewer alerts than weekdays.` : `Weekend days get about as many alerts as weekdays.`);
+}
+
+function bindTips() {
+  const tip = $('tooltip');
+  document.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      const r = el.getBoundingClientRect();
+      tip.textContent = el.dataset.tip;
+      tip.style.left = `${r.left + r.width / 2 + scrollX}px`;
+      tip.style.top = `${r.top + scrollY - 6}px`;
+      tip.style.display = 'block';
+    });
+    el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
+}
+
+init().catch(err => { console.error(err); $('summary').textContent = 'The alerts could not be loaded.'; });
+</script>
+</body>
+</html>

@@ -10,6 +10,14 @@ The site in `site/` is a searchable archive of the alerts, published to GitHub P
   with [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) (the quantized ONNX build at
   `Xenova/bge-small-en-v1.5`), and only embeds alerts that are not already in the index.
 
+- `make_map.py` writes `site/map.json`, the story map: a 2D layout of every alert by meaning
+  ([UMAP](https://umap-learn.readthedocs.io/) on the embeddings) with clusters (HDBSCAN) labelled by their most
+  distinctive words. Existing dots keep their positions from run to run (cached in `map_layout.json`); new alerts are
+  placed among their nearest neighbours, and the whole layout is recomputed once 10% of alerts were placed that way.
+
+The site has three pages: search (`index.html`), the story map (`map.html`), and time-of-day heatmaps
+(`when.html`), which are computed in the browser from `alerts-lite.json`.
+
 Semantic search runs entirely in the browser: the page loads the same model with
 [transformers.js](https://huggingface.co/docs/transformers.js), embeds the query and ranks alerts by cosine
 similarity. Each alert also has a "Similar alerts" link that uses the stored vectors directly.

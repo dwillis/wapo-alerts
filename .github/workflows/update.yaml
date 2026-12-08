@@ -44,6 +44,9 @@ jobs:
       - name: Build site data and semantic search index
         run: python make_search_index.py
 
+      - name: Update the story map
+        run: python make_map.py
+
       - name: Sync alerts.json to site directory
         run: cp alerts.json site/alerts.json
 
