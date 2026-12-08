@@ -501731,5 +501731,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "b480a181-f353-11f1-8a25-0000000a1ace",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "He\u2019s a \u2018get stuff done\u2019 Democrat. Could he heal a divided nation?",
+            "ios": {
+                "alert": {
+                    "body": "He\u2019s a \u2018get stuff done\u2019 Democrat. Could he heal a divided nation?",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/08/can-get-stuff-done-democrat-heal-divided-country/",
+                        "datetime": "2026-12-08T22:07:05.808000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b187f89bec1773000000023",
+                        "targetTopic": "opinions",
+                        "text": "Pennsylvania Gov. Josh Shapiro has a record, a deep faith and a challenge with young Democrats."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
