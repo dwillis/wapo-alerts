@@ -501827,5 +501827,149 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "74d3bff1-f37a-11f1-b238-000000a1ace8",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Congress rejects Trump\u2019s \u2018Department of War\u2019 rebrand in Pentagon policy bill",
+            "ios": {
+                "alert": {
+                    "body": "Congress rejects Trump\u2019s \u2018Department of War\u2019 rebrand in Pentagon policy bill",
+                    "title": "Breaking News"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/national-security/2026/12/08/congress-rejects-trumps-department-war-rebrand-pentagon-policy-bill/",
+                        "datetime": "2026-12-09T02:44:29.382000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b18c08dbec1773000000026",
+                        "targetTopic": "breaking-news",
+                        "text": "A near-final version of the National Defense Authorization Act \u2014 which covers issues from how much the Pentagon pays service members to how it buys weapons \u2014 makes no mention of the proposed name change that had appeared in earlier House and Senate drafts of the bill. The legislation does not require the administration to stop using its preferred name for the Defense Department, but it does prevent the change from becoming permanent."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "6c85fe80-f375-11f1-b380-000000a1acef",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Nancy Pelosi bids farewell to Congress after nearly 40 years in the House, touting the political progress made over her career",
+            "ios": {
+                "alert": {
+                    "body": "Nancy Pelosi bids farewell to Congress after nearly 40 years in the House, touting the political progress made over her career",
+                    "title": "Politics Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/08/pelosi-bids-farewell-congress-after-nearly-40-years-house/",
+                        "datetime": "2026-12-09T02:08:27.953000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b18b81bbec1773000000025",
+                        "targetTopic": "politics",
+                        "text": "During her decades-long tenure, Pelosi became one of the country\u2019s most influential Democratic voices and is the first and only woman to have served as speaker of the House, where she garnered a reputation for bending the chamber to her will and embraced her role as her party\u2019s opposition leader against President Donald Trump. \u201cHonoring the Constitution, representing our constituents, and remaining true to our conscience \u2014 that is my clarion call to this House,\u201d she said during her address."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "ff19aa60-f363-11f1-9617-000000a1ace2",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "CIA is sharing secret economic intelligence and analysis with top AI companies, officials say",
+            "ios": {
+                "alert": {
+                    "body": "CIA is sharing secret economic intelligence and analysis with top AI companies, officials say",
+                    "title": "Exclusive"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/national-security/2026/12/08/cia-is-sharing-secret-economic-intelligence-with-top-ai-companies-officials-say/",
+                        "datetime": "2026-12-09T00:03:42.893000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b189adebec1773000000024",
+                        "targetTopic": "breaking-news",
+                        "text": "The sharing of top-secret intelligence gathered overseas with leading U.S. technology companies is a significant shift in practice meant to help domestic firms maintain their lead over China, according to a current official and two former U.S. officials. The briefings on China\u2019s work on artificial intelligence appear to break with a long-standing policy mandating that the CIA and other spy agencies do not provide foreign trade secrets to private companies to give them a competitive economic advantage."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
