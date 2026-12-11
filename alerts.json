@@ -503507,5 +503507,389 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "8b0a6a00-f58f-11f1-bb2d-00000a1ace10",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "U.S. military issues, then abruptly rescinds, wartime order restricting uniform wear",
+            "ios": {
+                "alert": {
+                    "body": "U.S. military issues, then abruptly rescinds, wartime order restricting uniform wear",
+                    "title": "Breaking News"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/national-security/2026/12/11/military-issues-then-abruptly-rescinds-wartime-order-restricting-uniform-wear/",
+                        "datetime": "2026-12-11T18:20:28.355000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1c3eecbec177300000002c",
+                        "targetTopic": "breaking-news",
+                        "text": "The unusual directive, coinciding with ongoing hostilities between the U.S. and Iran, applied to troops domestically and was driven by unspecified intelligence. It\u2019s unclear why the military reversed course."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "14c7d7a0-f586-11f1-bd5d-000000a1ace8",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "advice"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Rich friends are getting married. What do I get them? Say More\u2019s writers are giving advice.",
+            "ios": {
+                "alert": {
+                    "body": "Rich friends are getting married. What do I get them? Say More\u2019s writers are giving advice.",
+                    "title": "Live Chat"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:advice",
+                        "contentURL": "https://www.washingtonpost.com/advice/2026/12/11/need-advice-join-say-more-chat-dec-11-12-pm-et/",
+                        "datetime": "2026-12-11T17:12:44.505000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1c2f0c56e83a300000002d",
+                        "targetTopic": "advice",
+                        "text": "They write Say More, a new relationship advice column."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "e8b88870-f581-11f1-8087-000000a1ace7",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Shakers have long prepared for their sect\u2019s extinction. Now just two members remain.",
+            "ios": {
+                "alert": {
+                    "body": "Shakers have long prepared for their sect\u2019s extinction. Now just two members remain.",
+                    "title": "The Dwindling Faithful"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/religion/2026/12/11/another-shaker-has-died-leaving-just-two-world/",
+                        "datetime": "2026-12-11T16:42:52.581000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1c280c636abc3000000022",
+                        "targetTopic": "editors_picks",
+                        "text": "One of the last Shakers died this week, bringing the total population of practicing members of the Christian denomination down to two people."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "ad1e13f0-f57e-11f1-85ad-00000a1ace48",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "House passes long-awaited farm bill that delays cuts to SNAP funding",
+            "ios": {
+                "alert": {
+                    "body": "House passes long-awaited farm bill that delays cuts to SNAP funding",
+                    "title": "Politics Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/11/house-passes-farm-aid-bill-delay-federal-snap-cuts/",
+                        "datetime": "2026-12-11T16:19:44.120000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1c22a0636abc3000000021",
+                        "targetTopic": "politics",
+                        "text": "Republicans made the cuts to the Supplemental Nutrition Assistance Program in the One Big Beautiful Bill Act, arguing they were needed to save costs. Democrats have advocated for rolling them back ever since and, as their support was needed to pass Friday\u2019s bill, won the delay in a major concession."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "dcf44210-f575-11f1-85ad-00000a1ace48",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "local"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "How D.C. spent money last fiscal year: $4M on luxury cars, $200K on a jail consultant and more",
+            "ios": {
+                "alert": {
+                    "body": "How D.C. spent money last fiscal year: $4M on luxury cars, $200K on a jail consultant and more",
+                    "title": "D.C. Region"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:local",
+                        "contentURL": "https://www.washingtonpost.com/dc-md-va/2026/12/11/4m-luxury-cars-200k-jail-consultant-other-ways-dc-spent-money/",
+                        "datetime": "2026-12-11T15:16:38.906000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1c13d65654103000000032",
+                        "targetTopic": "local",
+                        "text": "The D.C. government paid out nearly $15.3 billion to 10,629 different entities in fiscal 2025. The city auditor\u2019s new database shows where it all went."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "9c0372d2-f570-11f1-bbf1-0000000a1ace",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Jared Kushner, a kindergartner tilting at wartime windmills",
+            "ios": {
+                "alert": {
+                    "body": "Jared Kushner, a kindergartner tilting at wartime windmills",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/11/jared-kushner-unqualified-negotiate-peace-with-russia-over-ukraine/",
+                        "datetime": "2026-12-11T14:39:02.463000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1c0b0656e83a300000002c",
+                        "targetTopic": "opinions",
+                        "text": "Kushner is spectacularly unqualified to try to negotiate peace in the Russia-Ukraine war."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "2dead0c0-f56d-11f1-bae6-00000a1ace7f",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "El Ni\u00f1o is nearing peak intensity. See where impacts are about to ramp up.",
+            "ios": {
+                "alert": {
+                    "body": "El Ni\u00f1o is nearing peak intensity. See where impacts are about to ramp up.",
+                    "title": "Record Ocean Warmth"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/climate-environment/interactive/2026/track-how-extreme-this-years-el-nino-could-get/",
+                        "datetime": "2026-12-11T14:14:29.270000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1c0545bec177300000002b",
+                        "targetTopic": "editors_picks",
+                        "text": "Global weather patterns are responding to record warmth in the Pacific Ocean."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "65095c10-f55a-11f1-bf2f-00000a1acec7",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "the7_briefs"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Israel\u2019s new leader. Shutdown deadline. Trump approval. Huang testimony. El Ni\u00f1o. GLP-1 myth. Travel calculator. Catch up now.",
+            "ios": {
+                "alert": {
+                    "body": "Israel\u2019s new leader. Shutdown deadline. Trump approval. Huang testimony. El Ni\u00f1o. GLP-1 myth. Travel calculator. Catch up now.",
+                    "title": "The 7"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:the7_briefs",
+                        "contentURL": "https://www.washingtonpost.com/the-seven/2026/12/11/7-things-know-friday-december-11/?noredirect=1",
+                        "datetime": "2026-12-11T12:00:01.284000Z",
+                        "imageURL": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/SJL3D2ASBJBTTOLDR4YAIWCMHA.png&w=1440",
+                        "pushID": "6b1be5c15654103000000031",
+                        "targetTopic": "the7_briefs",
+                        "text": "Catch up in minutes."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
