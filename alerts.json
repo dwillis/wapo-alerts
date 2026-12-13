@@ -504468,5 +504468,149 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "dd56b071-f701-11f1-977a-000000a1ace2",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Stephen Miller confronts West Wing staff exodus after midterms",
+            "ios": {
+                "alert": {
+                    "body": "Stephen Miller confronts West Wing staff exodus after midterms",
+                    "title": "Losing Experienced Advisers"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/13/white-house-has-seen-significant-turnover-staff-since-midterms/",
+                        "datetime": "2026-12-13T14:31:20.216000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1eac3856e83a3000000035",
+                        "targetTopic": "breaking-news",
+                        "text": "At least eight officials, including some of the president\u2019s closest advisers, left or announced plans to do so after the new chief of staff outlined a reorganization."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "4fc8efa0-f6b8-11f1-bb2d-00000a1ace10",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Judge orders Trump administration to keep East Potomac Golf Links open and operational, in setback for president\u2019s planned overhaul",
+            "ios": {
+                "alert": {
+                    "body": "Judge orders Trump administration to keep East Potomac Golf Links open and operational, in setback for president\u2019s planned overhaul",
+                    "title": "Politics Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/13/blow-trump-judge-orders-east-potomac-golf-course-remain-operational/",
+                        "datetime": "2026-12-13T05:44:49.509000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1e30d15654103000000034",
+                        "targetTopic": "politics",
+                        "text": "U.S. District Judge Ana C. Reyes issued a preliminary injunction ordering the administration to \u201cmaintain and operate\u201d East Potomac Golf Links while litigation surrounding President Donald Trump\u2019s proposed overhaul proceeds. The president has been pushing to start on the project, which would replace the site\u2019s three public golf courses with a single championship layout, one he has touted as a premier destination."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "46ab0030-f6a3-11f1-85de-000000a1aced",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Republicans win two Louisiana House runoffs; Democrats keep 260-seat majority",
+            "ios": {
+                "alert": {
+                    "body": "Republicans win two Louisiana House runoffs; Democrats keep 260-seat majority",
+                    "title": "Politics Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/elections/results/2026/12/12/louisiana-house-districts-5-6-runoff-election-results-2026-live-updates/",
+                        "datetime": "2026-12-13T03:14:14.791000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b1e0d8656e83a3000000034",
+                        "targetTopic": "politics",
+                        "text": "One district that is represented by a Democrat was redrawn to heavily favor the GOP. In the 5th District, Republican state Rep. Gabe Firment defeated Democratic state Rep. Pat Moore. And in the 6th District, GOP state Sen. Blake Miguez defeated Democrat Chauna Banks, a former member of the Baton Rouge Metro Council."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
