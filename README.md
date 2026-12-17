@@ -1,7 +1,8 @@
 # wapo-alerts
 Data on washingtonpost.com alerts
 
-The site in `site/` is a searchable archive of the alerts, published to GitHub Pages.
+The site in `site/` is a searchable archive of the alerts, published to GitHub Pages at
+https://dwillis.github.io/wapo-alerts/.
 
 - `get_alerts.py` collects new alerts into `alerts.json`.
 - `make_csv.py` and `make_rss.py` write `alerts.csv` and `site/latest.rss`.
@@ -46,3 +47,19 @@ time-of-day heatmaps (`when.html`), the editorial mix of topics by month (`mix.h
 Semantic search runs entirely in the browser: the page loads the same model with
 [transformers.js](https://huggingface.co/docs/transformers.js), embeds the query and ranks alerts by cosine
 similarity. Each alert also has a "Similar alerts" link that uses the stored vectors directly.
+
+## Running it yourself
+
+The scripts are plain Python 3.12+ (any version the dependencies install on):
+
+```sh
+pip install -r requirements.txt
+python -m playwright install --with-deps firefox   # get_alerts.py only uses Firefox
+```
+
+`python get_alerts.py` appends new alerts to `alerts.json`, with the help of a headless Firefox; without a
+`cookies.json` (gitignored, next to the scripts — the `COOKIES_JSON` secret holds the same thing) the API may
+return less than it does for a subscriber. Then `./build_site.sh` rebuilds every derived file from it.
+
+The site's pages fetch their data, so `site/` needs a local server rather than the file system:
+`python -m http.server --directory site` serves it at http://localhost:8000.
