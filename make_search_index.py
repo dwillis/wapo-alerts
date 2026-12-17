@@ -70,15 +70,33 @@ def load_previous_vectors() -> dict[str, np.ndarray]:
     return {i: vecs[n] for n, i in enumerate(ids)}
 
 
+def configure_tokenizer(tokenizer) -> object:
+    """Truncate to MAX_TOKENS and pad each batch to the length of its longest text.
+
+    tokenizers 1.0 moved encoding from the Tokenizer to a compiled copy;
+    requirements.txt is unpinned, so support both the 1.x and the 0.x API.
+    Both configurations encode the same texts identically.
+    """
+    if hasattr(tokenizer, "compile"):
+        from tokenizers import Padding, Truncation
+
+        tokenizer.truncation = Truncation(max_length=MAX_TOKENS)
+        tokenizer.padding = Padding()
+        return tokenizer.compile()
+    tokenizer.enable_truncation(MAX_TOKENS)
+    tokenizer.enable_padding()
+    return tokenizer
+
+
 class Embedder:
     def __init__(self) -> None:
         import onnxruntime as ort
         from huggingface_hub import hf_hub_download
         from tokenizers import Tokenizer
 
-        self.tokenizer = Tokenizer.from_file(hf_hub_download(MODEL_REPO, "tokenizer.json"))
-        self.tokenizer.enable_truncation(MAX_TOKENS)
-        self.tokenizer.enable_padding()
+        self.tokenizer = configure_tokenizer(
+            Tokenizer.from_file(hf_hub_download(MODEL_REPO, "tokenizer.json"))
+        )
         self.session = ort.InferenceSession(
             hf_hub_download(MODEL_REPO, MODEL_FILE), providers=["CPUExecutionProvider"]
         )
