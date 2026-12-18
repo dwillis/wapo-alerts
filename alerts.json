@@ -507495,5 +507495,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "08260911-fa89-11f1-a89f-000a1ace1739",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "local"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "D.C. sues to stop special meeting intended to speed approval of Trump\u2019s construction projects",
+            "ios": {
+                "alert": {
+                    "body": "D.C. sues to stop special meeting intended to speed approval of Trump\u2019s construction projects",
+                    "title": "D.C. Region"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:local",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/17/dc-sues-stop-special-meeting-intended-rush-trump-projects/",
+                        "datetime": "2026-12-18T02:16:27.472000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b24977b02e7d82e0000000c",
+                        "targetTopic": "local",
+                        "text": "The lawsuit names the National Capital Planning Commission, which oversees federal development projects in Washington and is set to meet Dec. 31 to review Trump\u2019s plans to remake East Potomac Park\u2019s golf course, paint the Eisenhower Executive Office Building and make other notable changes to the city\u2019s public spaces. Democrats will receive two seats on the commission three days later, when they take control of Congress."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "8c94f511-fa86-11f1-b1c5-000000a1ace2",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "California cut off the flow of sand long ago. Now it\u2019s racing to save its beaches.",
+            "ios": {
+                "alert": {
+                    "body": "California cut off the flow of sand long ago. Now it\u2019s racing to save its beaches.",
+                    "title": "Ocean Onslaught"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/nation/interactive/2026/12/17/california-races-save-beaches-cut-off-their-main-source-sand/",
+                        "datetime": "2026-12-18T01:58:41.290000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2493512b040b2f00000007",
+                        "targetTopic": "editors_picks",
+                        "text": "With record-high sea levels this fall, the Pacific scoured away beaches that protect homes and roads \u2014 and the state must engineer its way out of a problem it created."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
