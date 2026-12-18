@@ -507591,5 +507591,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "9077a250-fada-11f1-954f-00000a1ace98",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "the7_briefs"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Trump\u2019s overridden veto. Nvidia scandal. JD Vance. Luigi Mangione. El Ni\u00f1o. GLP-1s and alcohol. \u2018Dunesday.\u2019  Catch up now.",
+            "ios": {
+                "alert": {
+                    "body": "Trump\u2019s overridden veto. Nvidia scandal. JD Vance. Luigi Mangione. El Ni\u00f1o. GLP-1s and alcohol. \u2018Dunesday.\u2019  Catch up now.",
+                    "title": "The 7"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:the7_briefs",
+                        "contentURL": "https://www.washingtonpost.com/the-seven/2026/12/18/7-things-know-friday-december-18/?noredirect=1",
+                        "datetime": "2026-12-18T12:00:05.569000Z",
+                        "imageURL": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/SJL3D2ASBJBTTOLDR4YAIWCMHA.png&w=1440",
+                        "pushID": "6b2520451270692e0000000b",
+                        "targetTopic": "the7_briefs",
+                        "text": "Today\u2019s seven most important and interesting stories."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
