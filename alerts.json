@@ -508263,5 +508263,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "8dffe9b2-fbd9-11f1-b674-00000a1aceb4",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "After years of booming business, America\u2019s breweries are tapped out",
+            "ios": {
+                "alert": {
+                    "body": "After years of booming business, America\u2019s breweries are tapped out",
+                    "title": "Running Dry"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/nation/2026/12/19/after-years-booming-business-americas-breweries-are-tapped-out/",
+                        "datetime": "2026-12-19T18:25:23.026000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b26cc132b040b2f0000000c",
+                        "targetTopic": "editors_picks",
+                        "text": "ConfluxCity Brewing Co. is one of hundreds of breweries closing as Americans drink less alcohol and enthusiasm for craft beer fades."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "51a0c9d1-fbcf-11f1-beff-000000a1ace5",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "AI may already have jumped its guardrails",
+            "ios": {
+                "alert": {
+                    "body": "AI may already have jumped its guardrails",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/19/ai-may-already-have-jumped-its-guardrails/",
+                        "datetime": "2026-12-19T17:12:06.793000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b26bae62b040b2f0000000b",
+                        "targetTopic": "opinions",
+                        "text": "\"The encryption that guards markets and nuclear codes is starting to look fragile,\" David Ignatius writes."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
