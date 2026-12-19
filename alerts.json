@@ -508359,5 +508359,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "c9568a80-fbf4-11f1-8438-000000a1acef",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Vance defiant as hecklers try to overtake Turning Point speech",
+            "ios": {
+                "alert": {
+                    "body": "Vance defiant as hecklers try to overtake Turning Point speech",
+                    "title": "Politics Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/19/vance-defiant-hecklers-try-overtake-turning-point-speech/",
+                        "datetime": "2026-12-19T21:40:18.920000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b26f9c26dfbca2f00000012",
+                        "targetTopic": "politics",
+                        "text": "The vice president\u2019s speech was interrupted by young right-wing hecklers seeking to thwart his expected presidential bid. Vance challenged his detractors to debate him before laying out his vision for the party\u2019s future."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
