@@ -508215,5 +508215,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "75f12c11-fbb8-11f1-bbd0-00000a1ace6d",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Trump\u2019s political grip wanes as GOP defies him, foreign leaders look past him",
+            "ios": {
+                "alert": {
+                    "body": "Trump\u2019s political grip wanes as GOP defies him, foreign leaders look past him",
+                    "title": "A New Reality"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/19/trumps-political-grip-wanes-gop-defies-him-foreign-leaders-look-past-him/",
+                        "datetime": "2026-12-19T14:28:29.328000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b26948d1270692e0000000d",
+                        "targetTopic": "editors_picks",
+                        "text": "For the president, who has built a political brand centered on winning, the growing setbacks since the midterms could prove difficult."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
