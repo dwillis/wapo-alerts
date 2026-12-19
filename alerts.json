@@ -508167,5 +508167,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "b425a470-fb4f-11f1-bbc3-000000a1aceb",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "GLP-1s are having a surprising and complicated impact on our drinking habits, columnist Tara Parker-Pope writes",
+            "ios": {
+                "alert": {
+                    "body": "GLP-1s are having a surprising and complicated impact on our drinking habits, columnist Tara Parker-Pope writes",
+                    "title": "A Shift Toward Sobriety"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/health/2026/12/18/surprising-complicated-impact-glp-1s-our-drinking-habits/",
+                        "datetime": "2026-12-19T01:58:36.558000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b25e4cc6dfbca2f00000011",
+                        "targetTopic": "editors_picks",
+                        "text": "An unexpected side effect of the weight loss drugs is causing mixed feelings for many users."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
