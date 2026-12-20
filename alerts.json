@@ -508695,5 +508695,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "01c4d609-fca0-11f1-8f87-00000a1ace29",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "The Seabiscuit heir inherited millions. His wealth became a target.",
+            "ios": {
+                "alert": {
+                    "body": "The Seabiscuit heir inherited millions. His wealth became a target.",
+                    "title": "A Disappearing Fortune"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/sports/2026/12/20/fall-house-seabiscuit/",
+                        "datetime": "2026-12-20T18:05:57.638000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2819056dfbca2f00000014",
+                        "targetTopic": "editors_picks",
+                        "text": "Robert Howard, an enigmatic hunter and taxidermy collector, inherited a fortune thanks in part to a famous racehorse, and relied on friends and paid advisers to tend to many of his needs. Then much of his fortune vanished."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
