@@ -508407,5 +508407,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "dd1f32a0-fc18-11f1-843e-000000a1acec",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "New research reveals a surprising benefit of a high-protein breakfast",
+            "ios": {
+                "alert": {
+                    "body": "New research reveals a surprising benefit of a high-protein breakfast",
+                    "title": "Crucial Fuel"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/wellness/2026/12/19/best-breakfast-eat-before-workout-according-science/",
+                        "datetime": "2026-12-20T01:58:34.130000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b27364a6dfbca2f00000013",
+                        "targetTopic": "editors_picks",
+                        "text": "Scientists compared high-carb and high-protein breakfasts to see how each affected the body\u2019s response to exercise."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
