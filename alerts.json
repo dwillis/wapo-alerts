@@ -508791,5 +508791,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "b7ab6fe0-fcfc-11f1-88c0-0000a1ace363",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "entertainment"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Frankie Valli dies at 92. The Four Seasons frontman transformed the group from a New Jersey lounge act to a chart-topping 1960s pop band.",
+            "ios": {
+                "alert": {
+                    "body": "Frankie Valli dies at 92. The Four Seasons frontman transformed the group from a New Jersey lounge act to a chart-topping 1960s pop band.",
+                    "title": "Entertainment Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:entertainment",
+                        "contentURL": "https://www.washingtonpost.com/obituaries/2026/12/21/frankie-valli-four-seasons-frontman-with-mighty-falsetto-dies-92/",
+                        "datetime": "2026-12-21T05:09:36.532000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b28b4902b040b2f00000010",
+                        "targetTopic": "entertainment",
+                        "text": "Mr. Valli headed the quartet, which spent years honing its act in Garden State dives before catapulting to national attention with three straight No. 1 hits, \u201cSherry,\u201d \u201cBig Girls Don\u2019t Cry\u201d (both 1962) and \u201cWalk Like a Man\u201d (1963)."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "2c00e2a0-fce2-11f1-89fd-00000a1ace79",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "He studied AI\u2019s inner mind at Google. He wants the world to know what he\u2019s seeing.",
+            "ios": {
+                "alert": {
+                    "body": "He studied AI\u2019s inner mind at Google. He wants the world to know what he\u2019s seeing.",
+                    "title": "Resigning With a Warning"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/technology/2026/12/20/google-researcher-neel-nanda-quit-warn-world-about-danger-ai/",
+                        "datetime": "2026-12-21T01:59:35.313000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2888072b040b2f0000000f",
+                        "targetTopic": "editors_picks",
+                        "text": "Neel Nanda led the company\u2019s efforts to understand what AI is really doing. Then he resigned with a warning."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
