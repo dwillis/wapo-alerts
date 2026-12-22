@@ -509511,5 +509511,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "e32e8360-fdaa-11f1-9dc3-00000a1acef0",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "The curious collision of cannabis and weight-loss drugs",
+            "ios": {
+                "alert": {
+                    "body": "The curious collision of cannabis and weight-loss drugs",
+                    "title": "Weed and Weight Loss"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/health/2026/12/21/what-we-know-about-how-glp-1s-cannabis-interact/",
+                        "datetime": "2026-12-22T01:56:21.971000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b29d8c51270692e00000018",
+                        "targetTopic": "editors_picks",
+                        "text": "About 32 million American adults are taking GLP-1s. So what happens when the drug famous for quieting food noise meets the drug famous for inducing the munchies?"
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "b61b92c0-fd99-11f1-9bb9-000000a1ace8",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Trump administration agrees to sell Red Cross headquarters site to president\u2019s library foundation in $25 million deal",
+            "ios": {
+                "alert": {
+                    "body": "Trump administration agrees to sell Red Cross headquarters site to president\u2019s library foundation in $25 million deal",
+                    "title": "Exclusive"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/investigations/2026/12/21/trump-administration-signs-deal-sell-red-cross-headquarters-presidents-library-foundation/",
+                        "datetime": "2026-12-21T23:53:24.901000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b29bbf46dfbca2f00000017",
+                        "targetTopic": "breaking-news",
+                        "text": "The foundation signed a contract to buy the property, a full city block near the White House, raising questions about whether the organization\u2019s headquarters will remain in the historic building the Red Cross has occupied for more than a century. The agreement, described to The Washington Post by the General Services Administration, is the culmination of closed-door negotiations between an agency run by Trump appointees on one side and a foundation led by the president\u2019s son on the other."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
