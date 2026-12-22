@@ -509655,5 +509655,245 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "27f434b0-fe3a-11f1-b901-000000a1ace2",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "A private company reshaped American policing. Inside, employees raised alarms.",
+            "ios": {
+                "alert": {
+                    "body": "A private company reshaped American policing. Inside, employees raised alarms.",
+                    "title": "Exclusive"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/technology/2026/12/22/flock-built-vast-surveillance-network-its-own-employees-warned-risks/",
+                        "datetime": "2026-12-22T19:01:55.359000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2ac9236dfbca2f00000018",
+                        "targetTopic": "editors_picks",
+                        "text": "Dozens of insider interviews and thousands of pages of records reveal how executives forged an $8 billion empire while ignoring concerns about abuse."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "71703b00-fe2d-11f1-8a8b-00000a1ace44",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "us"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Holiday travel hazards begin today. Here\u2019s where the weather will be worst.",
+            "ios": {
+                "alert": {
+                    "body": "Holiday travel hazards begin today. Here\u2019s where the weather will be worst.",
+                    "title": "U.S. Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:us",
+                        "contentURL": "https://www.washingtonpost.com/weather/2026/12/22/holiday-travel-hazards-begin-today-heres-where-weather-will-be-worst/",
+                        "datetime": "2026-12-22T17:30:55.094000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2ab3cf2b040b2f00000013",
+                        "targetTopic": "us",
+                        "text": "A major cross-country storm system is about to unleash wild weather across the Lower 48. See where rain, snow and tornado risk dots the country amid Christmas travel."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "d058bf28-fe28-11f1-ba43-00000a1ace10",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "JD Vance wants Republicans to believe the bizarre",
+            "ios": {
+                "alert": {
+                    "body": "JD Vance wants Republicans to believe the bizarre",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/22/jd-vance-his-ludicrous-turning-point-speech/",
+                        "datetime": "2026-12-22T16:57:46.932000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2aac0a2b040b2f00000012",
+                        "targetTopic": "opinions",
+                        "text": "His speech suggested he plans to run an outsider campaign for president in 2028."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "4bb30fe1-fe24-11f1-acb3-000000a1ace7",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Regaining measles-elimination status could take up to seven years, CDC says as it releases plan to reverse spread of disease",
+            "ios": {
+                "alert": {
+                    "body": "Regaining measles-elimination status could take up to seven years, CDC says as it releases plan to reverse spread of disease",
+                    "title": "Breaking News"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/health/2026/12/22/cdc-outlines-strategic-plan-reverse-spread-measles/",
+                        "datetime": "2026-12-22T16:25:26.416000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2aa4762b040b2f00000011",
+                        "targetTopic": "breaking-news",
+                        "text": "The plan, which comes more than a month after the U.S. officially lost its measles-elimination status, includes identifying cases earlier through better detection and surveillance; deepening engagement with communities and public health officials; strengthening the public health workforce; increasing immunity to the virus such as through vaccination; and supporting work with global partners to decrease imported cases."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "4ff823b0-fe10-11f1-9dc3-00000a1acef0",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Democrats vow to block Trump foundation\u2019s $25 million deal for Red Cross headquarters",
+            "ios": {
+                "alert": {
+                    "body": "Democrats vow to block Trump foundation\u2019s $25 million deal for Red Cross headquarters",
+                    "title": "Politics Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/22/democrats-vow-block-trump-foundations-25m-deal-red-cross-headquarters/",
+                        "datetime": "2026-12-22T14:02:23.650000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2a82ef1270692e00000019",
+                        "targetTopic": "politics",
+                        "text": "\u201cWe will not let it stand,\u201d House Minority Leader Hakeem Jeffries said, calling the arrangement \u201cthe classic definition of corrupt self-dealing.\u201d"
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
