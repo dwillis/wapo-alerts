@@ -510087,5 +510087,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "02951301-fe7c-11f1-9ca1-0000000a1ace",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Clint Eastwood, the Oscar-winning filmmaker who was Hollywood\u2019s ultimate laconic star, dies at 96",
+            "ios": {
+                "alert": {
+                    "body": "Clint Eastwood, the Oscar-winning filmmaker who was Hollywood\u2019s ultimate laconic star, dies at 96",
+                    "title": "Breaking News"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/obituaries/2026/12/22/clint-eastwood-oscar-winning-filmmaker-laconic-star-dies-96/",
+                        "datetime": "2026-12-23T02:53:19.490000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2b379f6dfbca2f0000001a",
+                        "targetTopic": "breaking-news",
+                        "text": "Known early on as Clint the Squint for his perpetually narrowed gaze, Mr. Eastwood long reigned as the coolest, most reticent tough guy in film. He starred in the Dirty Harry franchise and won Oscars for directing and producing the western \u201cUnforgiven\u201d and the boxing drama \u201cMillion Dollar Baby.\u201d"
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "6a4eaca0-fe6c-11f1-9ca1-0000000a1ace",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Trump raises the possibility of backing off sale of Red Cross headquarters, as Democrats plan investigations",
+            "ios": {
+                "alert": {
+                    "body": "Trump raises the possibility of backing off sale of Red Cross headquarters, as Democrats plan investigations",
+                    "title": "Breaking News"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/22/democrats-vow-block-trump-foundations-25m-deal-red-cross-headquarters/",
+                        "datetime": "2026-12-23T01:01:41.549000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2b1d751270692e0000001b",
+                        "targetTopic": "breaking-news",
+                        "text": "President Donald Trump said he is exploring using the buildings as additional space for the White House and could donate the property back to the government when he leaves office. He raised the possibility of using only part of the site or calling off the deal entirely, depending on the Red Cross\u2019s needs, in remarks during a brief news conference at his Mar-a-Lago estate after a meeting with Israeli Prime Minister Gadi Eisenkot."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
