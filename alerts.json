@@ -510519,5 +510519,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "160c8d70-ff1a-11f1-9ca1-0000000a1ace",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Almost everyone in Carmel has a Clint Eastwood story. Here\u2019s mine.",
+            "ios": {
+                "alert": {
+                    "body": "Almost everyone in Carmel has a Clint Eastwood story. Here\u2019s mine.",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/23/clint-eastwood-was-larger-than-life-mystery-carmel/",
+                        "datetime": "2026-12-23T21:44:52.596000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2c40d46dfbca2f0000001e",
+                        "targetTopic": "opinions",
+                        "text": "Almost everyone in Carmel has a Clint Eastwood story. Here\u2019s mine."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "188a0801-ff03-11f1-9ca1-0000000a1ace",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "5 things infectious-disease experts do to avoid getting sick on holiday trips",
+            "ios": {
+                "alert": {
+                    "body": "5 things infectious-disease experts do to avoid getting sick on holiday trips",
+                    "title": "How to Dodge Disease"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/wellness/2026/12/23/5-things-infectious-disease-experts-do-avoid-getting-sick-holiday-trips/",
+                        "datetime": "2026-12-23T19:00:18.366000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2c1a426dfbca2f0000001d",
+                        "targetTopic": "editors_picks",
+                        "text": "Masking rules, hand-washing habits and more holiday travel tips experts swear by \u2014 and the ones they skip."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
