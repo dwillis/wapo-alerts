@@ -510903,5 +510903,149 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "128083a0-ffe2-11f1-8eae-000a1ace79d7",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Washington crossed the Delaware and turned the revolution\u2019s tide",
+            "ios": {
+                "alert": {
+                    "body": "Washington crossed the Delaware and turned the revolution\u2019s tide",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/interactive/2026/12/24/crossing-delaware-helped-washington-turn-revolutionarys-tide/",
+                        "datetime": "2026-12-24T21:36:26.006000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2d905a2b040b2f00000016",
+                        "targetTopic": "opinions",
+                        "text": "Washington crossed the Delaware and turned the revolution\u2019s tide"
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "01531aa0-ffd0-11f1-90e3-000000a1ace4",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "local"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Trump officials pushing golf course plan assess that it would displace bicycle and pedestrian trips, hold fewer rounds of golf",
+            "ios": {
+                "alert": {
+                    "body": "Trump officials pushing golf course plan assess that it would displace bicycle and pedestrian trips, hold fewer rounds of golf",
+                    "title": "D.C. Region"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:local",
+                        "contentURL": "https://www.washingtonpost.com/sports/2026/12/24/trump-officials-pushing-golf-course-admit-it-would-hurt-dc-park-access/",
+                        "datetime": "2026-12-24T19:27:06.267000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2d720a2b040b2f00000015",
+                        "targetTopic": "local",
+                        "text": "Documents prepared for a pivotal New Year\u2019s Eve meeting of the National Capital Planning Commission offer the most detailed look yet at the administration\u2019s plans to overhaul the course, including its assessment of several alternatives and its response to thousands of public comments."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "e5eadd81-ffc9-11f1-892c-000000a1ace5",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "White House opens a back channel with Democrats as Trump faces a new reality",
+            "ios": {
+                "alert": {
+                    "body": "White House opens a back channel with Democrats as Trump faces a new reality",
+                    "title": "Divided Government"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/24/white-house-staff-open-back-channel-democrats-possible-deals/",
+                        "datetime": "2026-12-24T18:43:23.248000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2d67cb1270692e00000021",
+                        "targetTopic": "editors_picks",
+                        "text": "Health care, drug prices and credit card fees could all be areas for compromise, aides say. Democrats, set to take control of Congress in a week and a half, are wary."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
