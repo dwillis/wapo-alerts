@@ -511047,5 +511047,149 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "241fdb50-0083-11f2-9a74-00000a1ace8f",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "I found a Norman Rockwell Christmas amid the pines of a parking lot",
+            "ios": {
+                "alert": {
+                    "body": "I found a Norman Rockwell Christmas amid the pines of a parking lot",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/18/our-volunteer-christmas-tree-lot-offers-more-than-greenery/",
+                        "datetime": "2026-12-25T16:49:24.542000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2e9e946dfbca2f00000023",
+                        "targetTopic": "opinions",
+                        "text": "In a season overwhelmed by artifice, this is the real, friendly, traditional deal."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "f281bc40-007c-11f2-9780-00000a1ace72",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "news_quiz"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Forget coal. What gets you eaten by the Yule Cat in Iceland? Test your holiday knowledge.",
+            "ios": {
+                "alert": {
+                    "body": "Forget coal. What gets you eaten by the Yule Cat in Iceland? Test your holiday knowledge.",
+                    "title": "A Christmas Quiz"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:news_quiz",
+                        "contentURL": "https://www.washingtonpost.com/nation/interactive/2026/12/25/christmas-lore-tales-take-our-holiday-history-quiz/",
+                        "datetime": "2026-12-25T16:05:04.335000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2e94301270692e00000022",
+                        "targetTopic": "news_quiz",
+                        "text": "Plus, what do people eat for Christmas in Japan?"
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "42fcd300-006c-11f2-9f72-0000000a1ace",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Want an unforgettable Christmas? Here\u2019s what brain science suggests.",
+            "ios": {
+                "alert": {
+                    "body": "Want an unforgettable Christmas? Here\u2019s what brain science suggests.",
+                    "title": "Making Memories"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/health/2026/12/24/want-an-unforgettable-christmas-heres-what-brain-science-suggests/",
+                        "datetime": "2026-12-25T14:05:37.875000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2e78316dfbca2f00000022",
+                        "targetTopic": "editors_picks",
+                        "text": "You may be worrying about how to make the holiday season memorable. Researchers say there are a few things to keep in mind."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
