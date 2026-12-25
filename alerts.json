@@ -511191,5 +511191,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "050ab970-0096-11f2-8cf4-00000a1ace4b",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Colonial Williamsburg, led by a Republican, hopes to heal the culture wars",
+            "ios": {
+                "alert": {
+                    "body": "Colonial Williamsburg, led by a Republican, hopes to heal the culture wars",
+                    "title": "Confronting History"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/11/29/led-by-republican-colonial-williamsburg-hopes-heal-culture-wars/",
+                        "datetime": "2026-12-25T19:04:32.816000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2ebe406dfbca2f00000024",
+                        "targetTopic": "editors_picks",
+                        "text": "Carly Fiorina is spearheading an ambitious play for a more prominent role in the nation\u2019s discourse about civics and history."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "1744d221-0095-11f2-8cf4-00000a1ace4b",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "A message of Christmas hope from Kyiv",
+            "ios": {
+                "alert": {
+                    "body": "A message of Christmas hope from Kyiv",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/25/christmas-ceasefire-ukraine-war-will-not-lead-lasting-peace/",
+                        "datetime": "2026-12-25T18:57:53.928000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2ebcb11270692e00000023",
+                        "targetTopic": "opinions",
+                        "text": "Ukrainians are resisting Russia\u2019s unholy war."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
