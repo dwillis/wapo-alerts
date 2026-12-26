@@ -511335,5 +511335,149 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "48817ff0-014e-11f2-9d0f-0000a1ace52f",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "advice"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Carolyn Hax: Broken up, turning 30 and dreading that empty apartment",
+            "ios": {
+                "alert": {
+                    "body": "Carolyn Hax: Broken up, turning 30 and dreading that empty apartment",
+                    "title": "Advice"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:advice",
+                        "contentURL": "https://www.washingtonpost.com/advice/2026/12/26/carolyn-hax-broken-up-turning-30-dreading-that-empty-apartment/",
+                        "datetime": "2026-12-26T17:03:33.382000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2ff36502e7d82e0000001c",
+                        "targetTopic": "advice",
+                        "text": "Letter writer feels guilty for struggling through a breakup when otherwise \u201cit feels like I have everything going for me.\u201d"
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "2084fd11-014e-11f2-ad13-00000a1ace67",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "The Smithsonian\u2019s gift shop has a tax secret",
+            "ios": {
+                "alert": {
+                    "body": "The Smithsonian\u2019s gift shop has a tax secret",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/23/tax-loophole-behind-smithsonian-holiday-catalog/",
+                        "datetime": "2026-12-26T17:02:26.351000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2ff32202e7d82e0000001b",
+                        "targetTopic": "opinions",
+                        "text": "A generous interpretation of the law lets museums turn souvenirs into tax-free sales."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "002b57a1-013d-11f2-a9b8-00000a1ace6f",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Hegseth touted a military recruiting boom. Paying everyone is proving difficult.",
+            "ios": {
+                "alert": {
+                    "body": "Hegseth touted a military recruiting boom. Paying everyone is proving difficult.",
+                    "title": "Ballooning Costs"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/national-security/2026/12/28/hegseth-touted-recruiting-boom-paying-everyone-is-proving-difficult/",
+                        "datetime": "2026-12-26T14:59:50.617000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2fd6666dfbca2f00000025",
+                        "targetTopic": "breaking-news",
+                        "text": "The cost of the Iran war and renewed interest in joining the military have taxed the Pentagon\u2019s budget and fueled Democrats\u2019 accusations of mismanagement."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
