@@ -511287,5 +511287,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "4f9af6a1-00d0-11f2-91d9-0000a1aceb96",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Her house is a self-funded food pantry and a lifeline for her neighbors",
+            "ios": {
+                "alert": {
+                    "body": "Her house is a self-funded food pantry and a lifeline for her neighbors",
+                    "title": "Paying it Forward"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/nation/2026/12/25/portland-benevolent-curmudgeon-collects-cans-keep-her-neighbors-fed/",
+                        "datetime": "2026-12-26T02:01:48.690000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b2f200c2b040b2f00000017",
+                        "targetTopic": "editors_picks",
+                        "text": "As federal food stamps are cut, hundreds of Portland residents rely on a food pantry run by a woman paying forward the generosity she once received."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
