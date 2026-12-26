@@ -511479,5 +511479,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "e037e710-0178-11f2-ae2b-000000a1ace3",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "HBO\u2019s Harry Potter is everything a fan could want. And it\u2019s all too much, columnist Monica Hesse writes.",
+            "ios": {
+                "alert": {
+                    "body": "HBO\u2019s Harry Potter is everything a fan could want. And it\u2019s all too much, columnist Monica Hesse writes.",
+                    "title": "A Series That Never Stops"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/style/2026/12/26/hbo-harry-potter-is-everything-fans-wanted-its-all-too-much/",
+                        "datetime": "2026-12-26T22:08:26.782000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b303ada6dfbca2f00000026",
+                        "targetTopic": "editors_picks",
+                        "text": "What if it had remained a simple story about a magical boy?"
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
