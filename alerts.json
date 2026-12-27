@@ -511671,5 +511671,149 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "2e7f2aa0-0228-11f2-9fc5-000a1acefbf0",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Speaking Korean at home was no big deal, until rescuers in Alaska needed her",
+            "ios": {
+                "alert": {
+                    "body": "Speaking Korean at home was no big deal, until rescuers in Alaska needed her",
+                    "title": "An Unexpected Mission"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/dc-md-va/2026/12/27/speaking-korean-home-was-no-big-deal-until-pararescuers-needed-her/",
+                        "datetime": "2026-12-27T19:03:20.083000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b3160f86dfbca2f00000028",
+                        "targetTopic": "editors_picks",
+                        "text": "The mission to try to save a sailor off the Aleutian Islands was not something Hye Rin Crowe expected when she was growing up in Maryland."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "4d521df0-0216-11f2-b7ab-000000a1ace8",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "world"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Russia returns jailed beach soccer player to Brazil in exchange for Russian agent",
+            "ios": {
+                "alert": {
+                    "body": "Russia returns jailed beach soccer player to Brazil in exchange for Russian agent",
+                    "title": "World Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:world",
+                        "contentURL": "https://www.washingtonpost.com/world/2026/12/27/russia-returns-beach-soccer-player-leticia-villar-pais-brazil-spy-sergey-cherkasov/",
+                        "datetime": "2026-12-27T16:55:20.851000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b3142f802e7d82e0000001e",
+                        "targetTopic": "world",
+                        "text": "Brazil extradited Russian spy Sergey Cherkasov to Moscow in exchange for Let\u00edcia Villar Pais\u2019s return, according to a Brazilian official and another person familiar with the details who spoke on the condition of anonymity to discuss sensitive diplomatic negotiations."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "4963ccc0-0216-11f2-b7ab-000000a1ace8",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "26 good things that happened in 2026",
+            "ios": {
+                "alert": {
+                    "body": "26 good things that happened in 2026",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/interactive/2026/12/23/26-good-things-that-happened-2026/",
+                        "datetime": "2026-12-27T16:55:14.244000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b3142f22b040b2f00000019",
+                        "targetTopic": "opinions",
+                        "text": "Beyond the quieter progress happening in communities across America, here are 26 reasons for optimism as 2026 draws to a close."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
