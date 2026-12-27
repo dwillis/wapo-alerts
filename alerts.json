@@ -511575,5 +511575,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "28b31030-0211-11f2-b905-0000a1acebf6",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "The 7 best sketches of \u2018Saturday Night Live\u2019 Season 52 (so far)",
+            "ios": {
+                "alert": {
+                    "body": "The 7 best sketches of \u2018Saturday Night Live\u2019 Season 52 (so far)",
+                    "title": "SNL Favorites"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/entertainment/tv/2026/12/27/7-best-sketches-snl-season-52-so-far/",
+                        "datetime": "2026-12-27T16:18:31.931000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b313a576dfbca2f00000027",
+                        "targetTopic": "editors_picks",
+                        "text": "This is the time when SNL takes its midseason break. There won\u2019t be a new live episode of the sketch comedy show for four weeks, so we\u2019ve compiled the best of Season 52 so far to tide you over."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "449f1360-0203-11f2-b7ab-000000a1ace8",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Rushed into the job, some ICE recruits made unlawful arrests and used deadly force",
+            "ios": {
+                "alert": {
+                    "body": "Rushed into the job, some ICE recruits made unlawful arrests and used deadly force",
+                    "title": "Breaking News"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/immigration/2026/12/27/rushed-into-job-some-ice-recruits-made-unlawful-arrests-used-deadly-force/",
+                        "datetime": "2026-12-27T14:39:05.795000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b3123092b040b2f00000018",
+                        "targetTopic": "breaking-news",
+                        "text": "The Post identified nearly two dozen new ICE officers who have been accused or criticized by federal judges and state prosecutors for actions including using excessive force and lying under oath."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
