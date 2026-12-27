@@ -511527,5 +511527,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "4f84e440-0199-11f2-86ba-00000a1ace25",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "A hobbyist says he has unlocked the mysteries of Russia\u2019s \u2018Doomsday Radio\u2019",
+            "ios": {
+                "alert": {
+                    "body": "A hobbyist says he has unlocked the mysteries of Russia\u2019s \u2018Doomsday Radio\u2019",
+                    "title": "What\u2019s Behind the Buzz?"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/world/2026/12/26/hobbyist-says-he-has-unlocked-mysteries-russias-doomsday-radio/",
+                        "datetime": "2026-12-27T02:00:37.455000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b30714502e7d82e0000001d",
+                        "targetTopic": "editors_picks",
+                        "text": "For nearly 50 years, transmissions from frequency UVB-76 have fascinated radio enthusiasts. Now one hobbyist believes he has figured out its purpose with the help of AI."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
