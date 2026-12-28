@@ -511863,5 +511863,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "4e2fb6d0-0291-11f2-b7ab-000000a1ace8",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "U.S. strikes Cuban drone and missile sites, Trump says",
+            "ios": {
+                "alert": {
+                    "body": "U.S. strikes Cuban drone and missile sites, Trump says",
+                    "title": "Breaking News"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/world/2026/12/28/us-strikes-cuban-drone-missile-sites-trump-says/",
+                        "datetime": "2026-12-28T07:35:50.389000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b3211562b040b2f0000001a",
+                        "targetTopic": "breaking-news",
+                        "text": "The president said the strikes targeted a military facility and naval shipyard in the Port of Havana."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "45eec340-0263-11f2-84f5-000000a1ace6",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "The last cheap new car in America is about to be sold",
+            "ios": {
+                "alert": {
+                    "body": "The last cheap new car in America is about to be sold",
+                    "title": "Final Sale"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/transportation/2026/12/27/last-cheap-new-car-america-is-about-be-sold/",
+                        "datetime": "2026-12-28T02:06:19.678000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b31c41b1270692e00000024",
+                        "targetTopic": "editors_picks",
+                        "text": "Just a few dozen of the only new cars priced under $20,000 remain, as the end of an era nears."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
