@@ -511815,5 +511815,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "354529e1-0249-11f2-b04a-00000a1acec7",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Trump says he won\u2019t sign bipartisan bill on chip export restrictions. It is expected to become law without his signature.",
+            "ios": {
+                "alert": {
+                    "body": "Trump says he won\u2019t sign bipartisan bill on chip export restrictions. It is expected to become law without his signature.",
+                    "title": "Politics Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/27/trump-let-chip-export-restrictions-become-law-without-his-signature/",
+                        "datetime": "2026-12-27T22:59:44.831000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b31986002e7d82e0000001f",
+                        "targetTopic": "politics",
+                        "text": "President Donald Trump previously said he would sign the bill. Trump\u2019s Sunday announcement, in a social media post criticizing the legislation, adds to tension between the White House and lawmakers from both parties amid the scandal surrounding chipmaker Nvidia and its CEO, Jensen Huang."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
