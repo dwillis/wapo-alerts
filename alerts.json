@@ -512727,5 +512727,101 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "8b73c380-03cf-11f2-83ca-0000000a1ace",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "\u2018Real magic\u2019: Our favorite TV shows of 2026",
+            "ios": {
+                "alert": {
+                    "body": "\u2018Real magic\u2019: Our favorite TV shows of 2026",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/29/real-magic-six-writers-pick-best-tv-shows-2026/",
+                        "datetime": "2026-12-29T21:33:53.104000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b3427416dfbca2f0000002b",
+                        "targetTopic": "opinions",
+                        "text": "Spies, gangsters, football players and socialites: This year had something for everyone."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "ae720dd0-03b9-11f2-a782-00000a1ace59",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "How Americans ended up with a record number of extra bedrooms",
+            "ios": {
+                "alert": {
+                    "body": "How Americans ended up with a record number of extra bedrooms",
+                    "title": "Be Our Guest"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/business/2026/12/29/extra-bedrooms-are-all-time-high-houses-grow-families-shrink/",
+                        "datetime": "2026-12-29T18:57:22.927000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b3402922b040b2f0000001f",
+                        "targetTopic": "editors_picks",
+                        "text": "If you\u2019re visiting relatives or friends, you\u2019re more likely than ever to find a guest room to stay in."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
