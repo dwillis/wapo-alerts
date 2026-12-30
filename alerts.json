@@ -512823,5 +512823,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "af025330-03f6-11f2-b75b-000000a1acec",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "In a small Alabama community, a man\u2019s disappearance exposed voters\u2019 deeper fears",
+            "ios": {
+                "alert": {
+                    "body": "In a small Alabama community, a man\u2019s disappearance exposed voters\u2019 deeper fears",
+                    "title": "Dwindling Representation"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/29/beloved-neighbor-went-missing-black-communitys-old-fears-resurfaced/",
+                        "datetime": "2026-12-30T02:14:03.123000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b3468eb6dfbca2f0000002c",
+                        "targetTopic": "editors_picks",
+                        "text": "Shelby County, Alabama, helped reshape voting rights. One city is living with the consequences."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
