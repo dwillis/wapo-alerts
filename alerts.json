@@ -512871,5 +512871,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "8b673560-0448-11f2-8b21-000000a1ace9",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "the7_briefs"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Cuba outcry. Iran war. Lincoln Memorial. West Coast storms. Maths and AI. \u2018Healthy\u2019 habits. Huss huss huss. Catch up now.",
+            "ios": {
+                "alert": {
+                    "body": "Cuba outcry. Iran war. Lincoln Memorial. West Coast storms. Maths and AI. \u2018Healthy\u2019 habits. Huss huss huss. Catch up now.",
+                    "title": "The 7"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:the7_briefs",
+                        "contentURL": "https://www.washingtonpost.com/the-seven/2026/12/30/7-things-know-wednesday-december-30/?noredirect=1",
+                        "datetime": "2026-12-30T12:00:02.027000Z",
+                        "imageURL": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/CZTKZYRKDRHZLNWKNCHILEGQ3U.png&w=1440",
+                        "pushID": "6b34f24202e7d82e00000024",
+                        "targetTopic": "the7_briefs",
+                        "text": "Today\u2019s seven most important and interesting stories."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
