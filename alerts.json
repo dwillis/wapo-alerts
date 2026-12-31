@@ -513160,5 +513160,149 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "c80ad480-04a3-11f2-9844-000000a1ace6",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Trump vetoes follow-up to permitting bill, setting up fight with next Congress",
+            "ios": {
+                "alert": {
+                    "body": "Trump vetoes follow-up to permitting bill, setting up fight with next Congress",
+                    "title": "Politics Alert"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/politics/2026/12/30/trump-vetoes-bill-give-indian-tribes-more-leeway-review-projects/",
+                        "datetime": "2026-12-30T22:53:08.019000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b358b5402e7d82e00000026",
+                        "targetTopic": "politics",
+                        "text": "The legislation would have bolstered protections for sacred Native American sites and for farmers. Democrats may pass the same bill again in the new session, when they control the majority."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "6b4c2121-049b-11f2-a32e-0000a1aceb34",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Farewell to a year of insults and inanities",
+            "ios": {
+                "alert": {
+                    "body": "Farewell to a year of insults and inanities",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/30/year-trump-nvidia-higher-education-other-news-inanities/",
+                        "datetime": "2026-12-30T21:53:16.378000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b357d4c2b040b2f00000020",
+                        "targetTopic": "opinions",
+                        "text": "Farewell to a year of insults and inanities"
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "18456a60-0494-11f2-adfe-00000a1ace7b",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Marco Rubio dreamed of setting foot in a free Cuba. Now he has to deliver one.",
+            "ios": {
+                "alert": {
+                    "body": "Marco Rubio dreamed of setting foot in a free Cuba. Now he has to deliver one.",
+                    "title": "A Personal Mission"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/national-security/2026/12/30/marco-rubio-dreamed-setting-foot-free-cuba-now-he-has-deliver-one/",
+                        "datetime": "2026-12-30T21:00:50.697000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b3571021270692e0000002d",
+                        "targetTopic": "editors_picks",
+                        "text": "The secretary of state, who this week steered President Donald Trump toward the most aggressive U.S. assault on the island since the failed Bay of Pigs invasion, owns the uncertain path forward for regime change in Havana."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
