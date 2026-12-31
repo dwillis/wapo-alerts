@@ -513352,5 +513352,149 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "77204491-052c-11f2-8e48-0000a1ace839",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "The 10 worst things Trump did in 2026",
+            "ios": {
+                "alert": {
+                    "body": "The 10 worst things Trump did in 2026",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/31/trump-2026-10-worst-things-president-did/",
+                        "datetime": "2026-12-31T15:11:33.410000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b3670a51270692e0000002f",
+                        "targetTopic": "opinions",
+                        "text": "The good outweighed the bad in 2026, but a flawed Iran deal and tariffs cost Republicans dearly."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "a6cf1f22-0524-11f2-b881-0000000a1ace",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "breaking-news"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "How Trump\u2019s golf club manager guided the flawed Reflecting Pool renovation",
+            "ios": {
+                "alert": {
+                    "body": "How Trump\u2019s golf club manager guided the flawed Reflecting Pool renovation",
+                    "title": "Exclusive"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:breaking-news",
+                        "contentURL": "https://www.washingtonpost.com/investigations/2026/12/31/how-trumps-golf-club-manager-guided-flawed-reflecting-pool-renovation/",
+                        "datetime": "2026-12-31T14:15:37.364000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b3663891270692e0000002e",
+                        "targetTopic": "breaking-news",
+                        "text": "David Schutzenhofer pressed for particular contractors and materials over Park Service objections, records show. He told The Post he was just making recommendations."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "c0abbc90-0511-11f2-b27d-0000a1ace055",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "the7_briefs"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Trump\u2019s D.C. projects. Rubio risk. Voting Rights Act. Flock. Medical guidance. People we lost in 2026. In/Out list. Catch up now.",
+            "ios": {
+                "alert": {
+                    "body": "Trump\u2019s D.C. projects. Rubio risk. Voting Rights Act. Flock. Medical guidance. People we lost in 2026. In/Out list. Catch up now.",
+                    "title": "The 7"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:the7_briefs",
+                        "contentURL": "https://www.washingtonpost.com/the-seven/2026/12/31/7-things-know-thursday-december-31/?noredirect=1",
+                        "datetime": "2026-12-31T12:00:20.322000Z",
+                        "imageURL": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/GCFB3ME6YRHF3JPDAVJBDD42WA.png&w=1440",
+                        "pushID": "6b3643d402e7d82e00000027",
+                        "targetTopic": "the7_briefs",
+                        "text": "Today\u2019s seven most important and interesting stories."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
