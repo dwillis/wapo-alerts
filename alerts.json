@@ -513304,5 +513304,53 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "15cbecd1-04be-11f2-a1f3-00000a1aceb9",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Why kids are now incessantly chanting \u2018huss, huss, huss\u2019",
+            "ios": {
+                "alert": {
+                    "body": "Why kids are now incessantly chanting \u2018huss, huss, huss\u2019",
+                    "title": "Say What?"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/style/2026/12/30/why-kids-are-now-incessantly-chanting-huss-huss-huss/",
+                        "datetime": "2026-12-31T02:01:25.401000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b35b7752b040b2f00000021",
+                        "targetTopic": "editors_picks",
+                        "text": "They\u2019re not doing the Hustle, but there are moves to go with the Gen Alpha phrase. Try to keep up."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
