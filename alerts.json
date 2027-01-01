@@ -513881,5 +513881,149 @@
                 "sound": "default"
             }
         }
+    },
+    {
+        "airshipId": "9968cb30-060d-11f2-b24b-0000a1ace3b0",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "politics"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "How Trump officials sidestepped agency oversight on two of his prized projects",
+            "ios": {
+                "alert": {
+                    "body": "How Trump officials sidestepped agency oversight on two of his prized projects",
+                    "title": "Exclusive"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:politics",
+                        "contentURL": "https://www.washingtonpost.com/climate-environment/2026/12/31/how-trump-officials-sidestepped-agency-oversight-two-his-prized-projects/",
+                        "datetime": "2027-01-01T18:03:07.646000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b37ea5b6dfbca2f00000030",
+                        "targetTopic": "politics",
+                        "text": "The National Park Service waived oversight on the ballroom for the first time since its review board was created in the 1990s. A year later, it issued a waiver for the arch."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "034b3940-05f3-11f2-9d4f-000000a1ace9",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "editors_picks"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "Want a good 2027? Don\u2019t resolve to do more, a time-management guru says.",
+            "ios": {
+                "alert": {
+                    "body": "Want a good 2027? Don\u2019t resolve to do more, a time-management guru says.",
+                    "title": "Find What\u2019s Important"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:editors_picks",
+                        "contentURL": "https://www.washingtonpost.com/nation/2026/12/31/one-authors-advice-new-year-forget-becoming-your-best-self/",
+                        "datetime": "2027-01-01T14:52:48.901000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b37bdc01270692e00000031",
+                        "targetTopic": "editors_picks",
+                        "text": "Oliver Burkeman thinks your New Year\u2019s resolutions are futile. That could be a gift."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
+    },
+    {
+        "airshipId": "07215970-05f1-11f2-8498-0000a1acec88",
+        "audience": {
+            "AND": [
+                {
+                    "group": "ua_opt_in",
+                    "tag": "true"
+                },
+                {
+                    "OR": [
+                        {
+                            "tag": [
+                                "opinions"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "device_types": [
+            "android",
+            "ios",
+            "amazon"
+        ],
+        "notification": {
+            "alert": "The 11 best things Trump did in 2026",
+            "ios": {
+                "alert": {
+                    "body": "The 11 best things Trump did in 2026",
+                    "title": "Opinion"
+                },
+                "category": "BREAKING_NEWS",
+                "extra": {
+                    "custom": {
+                        "analyticsTopic": "classic:ios:opinions",
+                        "contentURL": "https://www.washingtonpost.com/opinions/2026/12/31/iran-venezuela-economy-10-best-things-trump-did-2026/",
+                        "datetime": "2027-01-01T14:38:36.362000Z",
+                        "imageURL": "https://wp-stat.s3.us-east-1.amazonaws.com/default_revere.jpeg",
+                        "pushID": "6b37ba6c6dfbca2f0000002f",
+                        "targetTopic": "opinions",
+                        "text": "Operation Epic Fury tops a year of big wins on security, energy and permitting reform."
+                    }
+                },
+                "mutable_content": true,
+                "sound": "default"
+            }
+        }
     }
 ]
